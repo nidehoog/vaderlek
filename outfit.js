@@ -227,6 +227,69 @@
   const weight=document.querySelector('#proteinWeight');
   const goal=document.querySelector('#proteinGoal');
   const foods=document.querySelector('#proteinFoods');
+  const streamUrl='https://tv.city.bg/play/tshls/citytv/index.m3u8';
+  let player, hlsLibrary;
+  function openCityTV(){
+    if(player){player.scrollIntoView({block:'nearest'});return;}
+    const panel=document.createElement('div');
+    player=panel;
+    panel.innerHTML='<video controls playsinline aria-label="City TV" style="display:block;width:100%;max-width:36rem;margin:auto;background:#111;aspect-ratio:16/9"></video><button type="button" hidden>Bild i bild</button> <button type="button">Stäng</button><div role="status"></div>';
+    foods.after(panel);
+    const video=panel.querySelector('video');
+    const [pip,close]=panel.querySelectorAll('button');
+    const status=panel.querySelector('[role="status"]');
+    let hls;
+    function fallback(){
+      if(player!==panel || status.firstChild)return;
+      const link=document.createElement('a');
+      link.href=streamUrl;
+      link.textContent='Öppna City TV direkt';
+      status.append(link);
+    }
+    function play(){
+      video.play().catch(error=>{if(error.name!=='NotAllowedError')fallback();});
+    }
+    video.addEventListener('error',fallback);
+    video.addEventListener('playing',()=>{
+      status.replaceChildren();
+      pip.hidden=!(document.pictureInPictureEnabled || video.webkitSupportsPresentationMode?.('picture-in-picture'));
+    });
+    pip.onclick=async()=>{
+      try{
+        if(document.pictureInPictureEnabled)await video.requestPictureInPicture();
+        else video.webkitSetPresentationMode('picture-in-picture');
+      }catch{status.textContent='Bild i bild är inte tillgängligt just nu.';}
+    };
+    close.onclick=()=>{
+      player=null;
+      hls?.destroy();
+      video.pause();video.removeAttribute('src');video.load();
+      panel.remove();
+      foods.querySelector('[data-city-tv]')?.focus();
+    };
+    if(video.canPlayType('application/vnd.apple.mpegurl')){
+      video.src=streamUrl;
+      play();
+    }else{
+      hlsLibrary??=new Promise((resolve,reject)=>{
+        const script=document.createElement('script');
+        script.src='https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.light.min.js';
+        script.onload=()=>resolve(window.Hls);
+        script.onerror=()=>{script.remove();reject(new Error('HLS'));};
+        document.head.append(script);
+      }).catch(error=>{hlsLibrary=null;throw error;});
+      hlsLibrary.then(Hls=>{
+        if(player!==panel)return;
+        if(!Hls?.isSupported()){fallback();return;}
+        hls=new Hls();
+        hls.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal)fallback();});
+        hls.on(Hls.Events.MANIFEST_PARSED,play);
+        hls.loadSource(streamUrl);
+        hls.attachMedia(video);
+      }).catch(fallback);
+    }
+    panel.scrollIntoView({block:'nearest'});
+  }
   function updateProtein(){
     const kg=weight.valueAsNumber;
     foods.replaceChildren();
@@ -241,7 +304,14 @@
     foods.append(hint);
     for(const [name,per100] of [['🥣 Kvarg',11],['🥄 Whey-pulver',80],['🍗 Kycklingfilé (rå vikt)',23]]){
       const row=document.createElement('div');
-      row.textContent=name+' · '+Math.round(grams*100/per100)+' g';
+      const amount=' · '+Math.round(grams*100/per100)+' g';
+      if(name==='🥣 Kvarg'){
+        const button=document.createElement('button');
+        button.type='button';button.className='studioEgg';button.dataset.cityTv='';
+        button.textContent=name;button.setAttribute('aria-label','Kvarg, spela City TV');
+        button.onclick=openCityTV;
+        row.append(button,document.createTextNode(amount));
+      }else row.textContent=name+amount;
       foods.append(row);
     }
     const eggs=document.createElement('div');
