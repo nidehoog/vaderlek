@@ -238,10 +238,9 @@
     const panel=document.createElement('div');
     player=panel;
     syncCityButton(foods.querySelector('[data-city-tv]'));
-    panel.innerHTML='<video controls playsinline aria-label="City TV" style="display:block;width:100%;max-width:36rem;margin:auto;background:#111;aspect-ratio:16/9"></video><div class="cityTvActions"><button type="button" hidden>Bild i Bild</button></div><div role="status"></div>';
+    panel.innerHTML='<video controls playsinline aria-label="City TV" style="display:block;width:100%;max-width:36rem;margin:auto;background:#111;aspect-ratio:16/9"></video><div role="status"></div>';
     foods.after(panel);
     const video=panel.querySelector('video');
-    const pip=panel.querySelector('.cityTvActions button');
     const status=panel.querySelector('[role="status"]');
     let hls;
     function fallback(){
@@ -255,40 +254,7 @@
       video.play().catch(error=>{if(error.name!=='NotAllowedError')fallback();});
     }
     video.addEventListener('error',fallback);
-    const standardPiP=()=>document.pictureInPictureEnabled && typeof video.requestPictureInPicture==='function';
-    const safariPiP=()=>video.webkitSupportsPresentationMode?.('picture-in-picture') && typeof video.webkitSetPresentationMode==='function';
-    video.addEventListener('playing',()=>{
-      status.replaceChildren();
-      if(!useFullscreen)pip.hidden=!(standardPiP() || safariPiP());
-    });
-    let useFullscreen=false;
-    function offerNativePlayer(){
-      if(player!==panel)return;
-      if(typeof video.webkitEnterFullscreen==='function'){
-        useFullscreen=true;
-        pip.textContent='Öppna helskärm';
-        status.textContent='Välj bild-i-bild-symbolen i spelaren om den visas.';
-      }else status.textContent='Webbläsaren kunde inte starta bild i bild.';
-    }
-    pip.onclick=async()=>{
-      if(useFullscreen){
-        try{video.webkitEnterFullscreen();}catch{status.textContent='Använd helskärmssymbolen i videon.';}
-        return;
-      }
-      if(standardPiP()){
-        try{await video.requestPictureInPicture();return;}catch{/* Try Safari's video API below. */}
-      }
-      if(safariPiP()){
-        try{
-          video.webkitSetPresentationMode('picture-in-picture');
-          setTimeout(()=>{
-            if(video.webkitPresentationMode!=='picture-in-picture')offerNativePlayer();
-          },1200);
-          return;
-        }catch{/* Offer the native player on the next tap. */}
-      }
-      offerNativePlayer();
-    };
+    video.addEventListener('playing',()=>status.replaceChildren());
     stopCityTV=()=>{
       stopCityTV=null;
       player=null;
