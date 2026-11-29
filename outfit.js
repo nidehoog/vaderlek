@@ -228,15 +228,20 @@
   const goal=document.querySelector('#proteinGoal');
   const foods=document.querySelector('#proteinFoods');
   const streamUrl='https://tv.city.bg/play/tshls/citytv/index.m3u8';
-  let player, hlsLibrary;
+  let player, stopCityTV, hlsLibrary;
+  function syncCityButton(button){
+    button.setAttribute('aria-pressed',String(Boolean(player)));
+    button.setAttribute('aria-label',player?'Stoppa City TV':'Spela City TV');
+  }
   function openCityTV(){
-    if(player){player.scrollIntoView({block:'nearest'});return;}
+    if(player){stopCityTV();return;}
     const panel=document.createElement('div');
     player=panel;
-    panel.innerHTML='<video controls playsinline aria-label="City TV" style="display:block;width:100%;max-width:36rem;margin:auto;background:#111;aspect-ratio:16/9"></video><button type="button" hidden>Bild i bild</button> <button type="button">Stäng</button><div role="status"></div>';
+    syncCityButton(foods.querySelector('[data-city-tv]'));
+    panel.innerHTML='<video controls playsinline aria-label="City TV" style="display:block;width:100%;max-width:36rem;margin:auto;background:#111;aspect-ratio:16/9"></video><button type="button" hidden>Bild i bild</button> <button type="button" hidden>AirPlay</button><div role="status"></div>';
     foods.after(panel);
     const video=panel.querySelector('video');
-    const [pip,close]=panel.querySelectorAll('button');
+    const [pip,airplay]=panel.querySelectorAll('button');
     const status=panel.querySelector('[role="status"]');
     let hls;
     function fallback(){
@@ -254,18 +259,25 @@
       status.replaceChildren();
       pip.hidden=!(document.pictureInPictureEnabled || video.webkitSupportsPresentationMode?.('picture-in-picture'));
     });
+    airplay.hidden=typeof video.webkitShowPlaybackTargetPicker!=='function';
+    airplay.onclick=()=>video.webkitShowPlaybackTargetPicker();
     pip.onclick=async()=>{
       try{
-        if(document.pictureInPictureEnabled)await video.requestPictureInPicture();
-        else video.webkitSetPresentationMode('picture-in-picture');
+        if(video.webkitSupportsPresentationMode?.('picture-in-picture')){
+          try {video.webkitSetPresentationMode('picture-in-picture');return;}
+          catch(error){if(!document.pictureInPictureEnabled)throw error;}
+        }
+        await video.requestPictureInPicture();
       }catch{status.textContent='Bild i bild är inte tillgängligt just nu.';}
     };
-    close.onclick=()=>{
+    stopCityTV=()=>{
+      stopCityTV=null;
       player=null;
       hls?.destroy();
       video.pause();video.removeAttribute('src');video.load();
       panel.remove();
-      foods.querySelector('[data-city-tv]')?.focus();
+      const button=foods.querySelector('[data-city-tv]');
+      if(button)syncCityButton(button);
     };
     if(video.canPlayType('application/vnd.apple.mpegurl')){
       video.src=streamUrl;
@@ -294,6 +306,7 @@
     const kg=weight.valueAsNumber;
     foods.replaceChildren();
     if(!Number.isFinite(kg)||kg<1){
+      stopCityTV?.();
       goal.textContent='Skriv din vikt i kilo';
       return;
     }
@@ -308,9 +321,9 @@
       if(name==='🥣 Kvarg'){
         const button=document.createElement('button');
         button.type='button';button.className='studioEgg';button.dataset.cityTv='';
-        button.textContent=name;button.setAttribute('aria-label','Kvarg, spela City TV');
+        button.textContent='🥣';syncCityButton(button);
         button.onclick=openCityTV;
-        row.append(button,document.createTextNode(amount));
+        row.append(button,document.createTextNode(' Kvarg'+amount));
       }else row.textContent=name+amount;
       foods.append(row);
     }
