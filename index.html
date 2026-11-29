@@ -696,7 +696,16 @@ body[data-view="netscape"] #netscapeLegacy #legacyNow{white-space:pre-line;line-
 /* Väder 2.9.5: Text-TV finns endast för svenska orter. */
 #teletextSection[hidden],.appTabbar a[href="#teletextSection"][hidden],#netscapeLegacy li[hidden]{display:none!important}
 </style>
-<link rel="stylesheet" href="./outfit.css?v=2.16.0"><style>.longTable .weekPrecip td{text-align:left;padding:10px 12px;white-space:normal;background:var(--card);color:var(--ink)}.weekPrecip small{color:var(--muted)}</style><style>#converter{background:linear-gradient(145deg,#d9f2ff,#b9ccff);color:#182a49}#converter summary{cursor:pointer;font-weight:700}#converterBody label{display:block;margin:.5em 0}#converterBody select{max-width:75%;margin-inline-start:.5em}#converterBody{text-align:center}#converterBody iframe{display:block;width:100%;max-width:340px;margin-inline:auto;height:230px;border:0}</style><style>#fractalPanel[hidden]{display:none}#fractalCanvas{display:block;width:100%;height:52svh;background:black;touch-action:manipulation;border-radius:24px}#fractalPanel.expanded,#fractalPanel:fullscreen{position:fixed;inset:0;z-index:2147483647;background:black}#fractalPanel.expanded canvas,#fractalPanel:fullscreen canvas{height:100%;border-radius:0}</style><link rel="stylesheet" href="./gta-weather.css"></head>
+<link rel="stylesheet" href="./outfit.css?v=2.16.0"><style>.longTable .weekPrecip td{text-align:left;padding:10px 12px;white-space:normal;background:var(--card);color:var(--ink)}.weekPrecip small{color:var(--muted)}</style><style>#converter{background:linear-gradient(145deg,#d9f2ff,#b9ccff);color:#182a49}#converter summary{cursor:pointer;font-weight:700}#converterBody label{display:block;margin:.5em 0}#converterBody select{max-width:75%;margin-inline-start:.5em}#converterBody{text-align:center}#converterBody iframe{display:block;width:100%;max-width:340px;margin-inline:auto;height:230px;border:0}</style><style>#fractalPanel[hidden]{display:none}#fractalCanvas{display:block;width:100%;height:52svh;background:black;touch-action:manipulation;border-radius:24px}#fractalPanel.expanded,#fractalPanel:fullscreen{position:fixed;inset:0;z-index:2147483647;background:black}#fractalPanel.expanded canvas,#fractalPanel:fullscreen canvas{height:100%;border-radius:0}</style><link rel="stylesheet" href="./gta-weather.css"><style>
+.svtChannels{display:flex;align-items:center;justify-content:center;gap:clamp(5px,2vw,12px);color:#ffdf70;font:700 1rem monospace}
+.svtChannels button{box-sizing:border-box;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #68716c;background:#121815;color:#ffe478;font:inherit;cursor:pointer}
+.svtChannels button[aria-pressed=true],.svtChannels button:focus-visible{outline:2px solid #ffdf70;outline-offset:1px}
+#teletextSection .showChannel>:not(.svtBroadcast){visibility:hidden;pointer-events:none}
+.tvGlass .svtBroadcast{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#000}
+.svtBroadcast video{width:100%;height:100%;min-height:0;object-fit:contain}
+.svtBroadcast p{position:absolute;top:12%;color:#fff;background:#222;padding:.5em;text-align:center}
+#teletextSection .teleControls[hidden]{display:none}
+</style></head>
 <body>
 <!-- All CSS, JS och app-/länkikoner finns i HTML-filen. Enbart live-data och molnbilder hämtas från nätet. -->
 <svg aria-hidden="true" class="sr" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -2994,5 +3003,5 @@ resetHistoryForPlace();
  updateSkyline();
 })();
 </script>
-<p class="locationPrivacy">Platsknappen väljer närmaste ort i listan direkt på din enhet. Dina GPS-koordinater skickas aldrig till vädersidan eller dess tjänster och sparas inte på någon server av sidan. För prognosen används ortens koordinater. Platsfunktionen använder inga cookies.</p><script src="./nearest.js"></script><script src="./influencer-tools.js?v=2.15.0"></script><script src="./mandelbrot.js"></script><script src="./outfit.js?v=2.19.0"></script><script src="./converter.js?v=2.20"></script><script src="./gta-weather.js"></script></body>
+<p class="locationPrivacy">Platsknappen väljer närmaste ort i listan direkt på din enhet. Dina GPS-koordinater skickas aldrig till vädersidan eller dess tjänster och sparas inte på någon server av sidan. För prognosen används ortens koordinater. Platsfunktionen använder inga cookies.</p><script src="./nearest.js"></script><script src="./influencer-tools.js?v=2.15.0"></script><script src="./mandelbrot.js"></script><script src="./outfit.js?v=2.19.0"></script><script src="./converter.js?v=2.20"></script><script src="./gta-weather.js"></script><script src="./svt-tv.js"></script></body>
 </html>
