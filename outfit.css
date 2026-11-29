@@ -104,7 +104,6 @@ body[data-view="netscape"] .shell {padding-top:calc(18px + env(safe-area-inset-t
 
 .cityTvActions{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
 .cityTvActions button{appearance:none;box-sizing:border-box;min-height:44px;width:8rem;max-width:100%;margin-top:.65rem;padding:.55rem .8rem;border:0;border-radius:1.4rem;background:linear-gradient(145deg,#bfaaff,#f7cbf1);color:#211339;font:inherit;font-weight:700;cursor:pointer}
-.cityTvActions button+button{background:linear-gradient(145deg,#89e5ce,#eaf8a5)}
 .cityTvActions button:focus-visible{outline:3px solid #473266;outline-offset:2px}
 .cityTvActions button:active{transform:translateY(1px)}
 .cityTvActions button[hidden]{display:none}

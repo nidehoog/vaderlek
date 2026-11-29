@@ -238,10 +238,10 @@
     const panel=document.createElement('div');
     player=panel;
     syncCityButton(foods.querySelector('[data-city-tv]'));
-    panel.innerHTML='<video controls playsinline aria-label="City TV" style="display:block;width:100%;max-width:36rem;margin:auto;background:#111;aspect-ratio:16/9"></video><div class="cityTvActions"><button type="button" hidden>Bild i Bild</button><button type="button" hidden>AirPlay</button></div><div role="status"></div>';
+    panel.innerHTML='<video controls playsinline aria-label="City TV" style="display:block;width:100%;max-width:36rem;margin:auto;background:#111;aspect-ratio:16/9"></video><div class="cityTvActions"><button type="button" hidden>Bild i Bild</button></div><div role="status"></div>';
     foods.after(panel);
     const video=panel.querySelector('video');
-    const [pip,airplay]=panel.querySelectorAll('button');
+    const pip=panel.querySelector('.cityTvActions button');
     const status=panel.querySelector('[role="status"]');
     let hls;
     function fallback(){
@@ -255,20 +255,39 @@
       video.play().catch(error=>{if(error.name!=='NotAllowedError')fallback();});
     }
     video.addEventListener('error',fallback);
+    const standardPiP=()=>document.pictureInPictureEnabled && typeof video.requestPictureInPicture==='function';
+    const safariPiP=()=>video.webkitSupportsPresentationMode?.('picture-in-picture') && typeof video.webkitSetPresentationMode==='function';
     video.addEventListener('playing',()=>{
       status.replaceChildren();
-      pip.hidden=!(document.pictureInPictureEnabled || video.webkitSupportsPresentationMode?.('picture-in-picture'));
+      if(!useFullscreen)pip.hidden=!(standardPiP() || safariPiP());
     });
-    airplay.hidden=typeof video.webkitShowPlaybackTargetPicker!=='function';
-    airplay.onclick=()=>video.webkitShowPlaybackTargetPicker();
+    let useFullscreen=false;
+    function offerNativePlayer(){
+      if(player!==panel)return;
+      if(typeof video.webkitEnterFullscreen==='function'){
+        useFullscreen=true;
+        pip.textContent='Öppna helskärm';
+        status.textContent='Välj bild-i-bild-symbolen i spelaren om den visas.';
+      }else status.textContent='Webbläsaren kunde inte starta bild i bild.';
+    }
     pip.onclick=async()=>{
-      try{
-        if(video.webkitSupportsPresentationMode?.('picture-in-picture')){
-          try {video.webkitSetPresentationMode('picture-in-picture');return;}
-          catch(error){if(!document.pictureInPictureEnabled)throw error;}
-        }
-        await video.requestPictureInPicture();
-      }catch{status.textContent='Bild i bild är inte tillgängligt just nu.';}
+      if(useFullscreen){
+        try{video.webkitEnterFullscreen();}catch{status.textContent='Använd helskärmssymbolen i videon.';}
+        return;
+      }
+      if(standardPiP()){
+        try{await video.requestPictureInPicture();return;}catch{/* Try Safari's video API below. */}
+      }
+      if(safariPiP()){
+        try{
+          video.webkitSetPresentationMode('picture-in-picture');
+          setTimeout(()=>{
+            if(video.webkitPresentationMode!=='picture-in-picture')offerNativePlayer();
+          },1200);
+          return;
+        }catch{/* Offer the native player on the next tap. */}
+      }
+      offerNativePlayer();
     };
     stopCityTV=()=>{
       stopCityTV=null;
