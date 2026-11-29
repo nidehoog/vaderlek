@@ -238,7 +238,7 @@
     const panel=document.createElement('div');
     player=panel;
     syncCityButton(foods.querySelector('[data-city-tv]'));
-    panel.innerHTML='<video controls playsinline aria-label="City TV" style="display:block;width:100%;max-width:36rem;margin:auto;background:#111;aspect-ratio:16/9"></video><button type="button" hidden>Bild i bild</button> <button type="button" hidden>AirPlay</button><div role="status"></div>';
+    panel.innerHTML='<video controls playsinline aria-label="City TV" style="display:block;width:100%;max-width:36rem;margin:auto;background:#111;aspect-ratio:16/9"></video><div class="cityTvActions"><button type="button" hidden>Bild i Bild</button><button type="button" hidden>AirPlay</button></div><div role="status"></div>';
     foods.after(panel);
     const video=panel.querySelector('video');
     const [pip,airplay]=panel.querySelectorAll('button');
