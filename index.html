@@ -814,7 +814,7 @@ body[data-view="netscape"] #netscapeLegacy #legacyNow{white-space:pre-line;line-
   </section>
   <section class="longSection" id="longSection" aria-label="Fjortondagars väderjämförelse">
     <button type="button" class="foldToggle longHeading" id="longToggle" aria-expanded="false" aria-controls="longExpanded">
-      <span><h2>14-dygnsprognos</h2><small id="longLocation">Från i morgon · alla modeller sida vid sida · Örebro</small></span>
+      <span><h2>14-dygnsprognos</h2><small id="longLocation">Från i morgon · nederbörd per 7 dygn · Örebro</small></span>
       <span class="foldChevron" aria-hidden="true">+</span>
     </button>
     <div id="longPreview" class="foldPreview longPreview" role="status">Hämtar tre utvalda dagar…</div>
@@ -995,10 +995,22 @@ function rowFromSmhi(item){let d=item.data||{};let symbol=num(d.symbol_code);ret
 function rowFromOM(j,i){const h=j.hourly;const v=(k)=>num(h[k]?.[i]);return {t:new Date(h.time[i] + (h.time[i].endsWith('Z')?'': 'Z')),temp:v('temperature_2m'),rain:v('precipitation'),snowCm:v('snowfall'),wind:v('wind_speed_10m')!==null?v('wind_speed_10m')/3.6:null,gust:v('wind_gusts_10m')!==null?v('wind_gusts_10m')/3.6:null,dir:v('wind_direction_10m'),cloud:v('cloud_cover'),kind:category(v('weather_code'),'om'),prob:v('precipitation_probability')}}
 function makeUrl(id){
  if(id==='smhi')return `https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1/geotype/point/lon/${PLACE.lon}/lat/${PLACE.lat}/data.json`;
- const model=id==='ecmwf'?'ecmwf_ifs025':id==='gfs'?'ncep_gfs_seamless':PLACE.nordic?'icon_eu':'icon_seamless';const p=new URLSearchParams({latitude:PLACE.lat,longitude:PLACE.lon,models:model,hourly:'temperature_2m,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,cloud_cover',wind_speed_unit:'kmh',timezone:'GMT',forecast_days:'4'});return 'https://api.open-meteo.com/v1/forecast?'+p.toString();
+ const model=id==='ecmwf'?'ecmwf_ifs025':id==='gfs'?'ncep_gfs_seamless':PLACE.nordic?'icon_eu':'icon_seamless';const p=new URLSearchParams({latitude:PLACE.lat,longitude:PLACE.lon,models:model,hourly:'temperature_2m,precipitation,snowfall,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,cloud_cover',wind_speed_unit:'kmh',timezone:'GMT',forecast_days:'5'});return 'https://api.open-meteo.com/v1/forecast?'+p.toString();
 }
 async function fetchJSON(url,timeout=15000){const ctrl=new AbortController();const tm=setTimeout(()=>ctrl.abort(),timeout);try{const r=await fetch(url,{signal:ctrl.signal,cache:'no-store'});if(!r.ok)throw Error(`HTTP ${r.status}`);const j=await r.json();if(j.error)throw Error(j.reason||'Datakälla gav fel');return j}finally{clearTimeout(tm)}}
-async function getSource(src){let j=await fetchJSON(makeUrl(src.id));let rows=src.id==='smhi'?(j.timeSeries||[]).map(rowFromSmhi):(j.hourly?.time||[]).map((_,i)=>rowFromOM(j,i));rows=rows.filter(r=>Number.isFinite(r.t.getTime())&&r.temp!==null);if(rows.length<3)throw Error('För få tidssteg');return rows}
+async function fetchForecastJSON(url,timeout){
+ let j;
+ try { j=await fetchJSON(url,timeout); }
+ catch (error) {
+  const fallback=new URL(url);
+  const fields=fallback.searchParams.get('hourly');
+  if(!fields?.includes('snowfall'))throw error;
+  fallback.searchParams.set('hourly',fields.split(',').filter(k=>k!=='snowfall').join(','));
+  j=await fetchJSON(fallback.href,timeout);
+ }
+ return j;
+}
+async function getSource(src){let j=await fetchForecastJSON(makeUrl(src.id));let rows=src.id==='smhi'?(j.timeSeries||[]).map(rowFromSmhi):(j.hourly?.time||[]).map((_,i)=>rowFromOM(j,i));rows=rows.filter(r=>Number.isFinite(r.t.getTime())&&r.temp!==null);if(rows.length<3)throw Error('För få tidssteg');return rows}
 // Ett värde per fyratimmarsblock, beräknat enbart från riktiga prognosrader.
 function sampleForSlot(rows,key,fromHour){
  if(!rows?.length)return null;
@@ -1285,7 +1297,7 @@ function renderDays(){
    return {hour,results,score:slotAgreement(results)};
   });
   const scores=slots.map(s=>s.score).filter(Number.isFinite);const dayScore=scores.length?Math.round(mean(scores)):null;
-  html+=`<section class="compareDay" aria-label="${niceDate(key)}"><div class="compareDayTitle"><div class="dayLabel"><strong>${niceDay(key,i)}</strong><span>${niceDate(key)}</span></div><div class="dayAgreement"><small>Enighet under dagen</small><b>${dayScore===null?'—':dayScore+' %'}</b></div></div>`;
+  html+=`<section class="compareDay" aria-label="${niceDate(key)}"><div class="compareDayTitle"><div class="dayLabel"><strong>${niceDay(key,i)} · ${compactPrecip(sources,datasets,key,key)}</strong><span>${niceDate(key)}</span></div><div class="dayAgreement"><small>Enighet</small><b>${dayScore===null?'—':dayScore+' %'}</b></div></div>`;
   slots.forEach(slot=>{
    let from=String(slot.hour).padStart(2,'0'),to=String((slot.hour+4)%24).padStart(2,'0');
    html+=`<div class="compareRow"><div class="slotTime">${from}<span>–</span>${to}</div>${slot.results.map((data,j)=>slotCell(data,sources[j])).join('')}<div class="slotScore">${slot.score===null?'—':slot.score+' %'}</div></div>`;
@@ -1320,15 +1332,7 @@ function makeLongUrl(src){
 }
 async function fetchLongModel(src){
  const url=makeLongUrl(src);
- let j;
- try { j=await fetchJSON(url,25000); }
- catch (error) {
-  const fallback=new URL(url);
-  const fields=fallback.searchParams.get('hourly');
-  if(!fields?.includes('snowfall'))throw error;
-  fallback.searchParams.set('hourly',fields.split(',').filter(k=>k!=='snowfall').join(','));
-  j=await fetchJSON(fallback.href,25000);
- }
+ const j=await fetchForecastJSON(url,25000);
  let rows=src.id==='smhi'?(j.timeSeries||[]).map(rowFromSmhi):(j.hourly?.time||[]).map((_,i)=>rowFromOM(j,i));
  rows=rows.filter(r=>Number.isFinite(r.t.getTime())&&r.temp!==null);
  if(!rows.length)throw Error('Prognosen saknar temperaturer');
@@ -1407,7 +1411,7 @@ function renderLongPreview(){
   const rows=LONG_MODELS.filter(m=>!m.ensemble&&m.id!=='metno').map(m=>({model:m,dayIndex:idx,data:summarizeLongDay(longDatasets[m.id],day,m.ensemble)})).filter(x=>x.data&&Number.isFinite(x.data.temp));
   const d=rows.length?{temp:mean(rows.map(x=>x.data.temp)),kind:rows.map(x=>x.data.kind).filter(Boolean).sort((a,b)=>rows.filter(x=>x.data.kind===b).length-rows.filter(x=>x.data.kind===a).length)[0]||null}:null;
   const score=longAgreement(rows);
-  return `<div class="longPreviewCard"><div class="previewDate">${label}<small>${CAL_SHORT.format(new Date(day+'T12:00:00Z'))} · ${CAL_WEEK.format(new Date(day+'T12:00:00Z'))}</small></div><span class="previewWeather">${d?.kind?ico(d.kind):''}<b class="previewTemp ${d&&Math.abs(d.temp)<=1?'nearZero':''}" ${d?`style="background:${tempColor(d.temp)};color:${tempInk(d.temp)}"`:''}>${d?Math.round(d.temp)+'°':'—'}</b></span><span class="previewScore">${score===null?'—':score+' %'}</span></div>`;
+  return `<div class="longPreviewCard"><div class="previewDate">${label}<small>${CAL_SHORT.format(new Date(day+'T12:00:00Z'))} ·  ${compactPrecip(LONG_MODELS,longDatasets,dates[Math.min(idx,7)],dates[Math.min(idx,7)+6])}</small></div><span class="previewWeather">${d?.kind?ico(d.kind):''}<b class="previewTemp ${d&&Math.abs(d.temp)<=1?'nearZero':''}" ${d?`style="background:${tempColor(d.temp)};color:${tempInk(d.temp)}"`:''}>${d?Math.round(d.temp)+'°':'—'}</b></span><span class="previewScore">${score===null?'—':score+' %'}</span></div>`;
  }).join('');
 }
 function weekTotals(rows, start, end) {
@@ -1437,6 +1441,18 @@ function weekMidnight(key) {
   if (ymd(new Date(mid))<key) lo=mid; else hi=mid;
  }
  return hi;
+}
+function compactPrecip(models, forecasts, first, last) {
+ const start=weekMidnight(first), end=weekMidnight(addDate(last,1));
+ const totals=models.map(m=>weekTotals(forecasts[m.id],start,end)).filter(Boolean);
+ const range=first===last?first:first+' – '+last;
+ if (!totals.length) return '<span title="'+range+' · Underlag saknas">—</span>';
+ const parts=[];
+ for (const [field,icon,unit] of [['rain','💧','mm'],['snow','❄️','cm']]) {
+  const value=mean(totals.map(total=>total[field]));
+  if (value>=0.05) parts.push(icon+value.toLocaleString('sv-SE',{maximumFractionDigits:1})+' '+unit);
+ }
+ return '<span title="'+range+' · Modellmedel, regn i mm och nysnö i cm">'+(parts.join(' · ')||'0 mm')+'</span>';
 }
 function weekRow(dates, number) {
  const start=weekMidnight(dates[0]), end=weekMidnight(addDate(dates[6],1));
@@ -1767,7 +1783,7 @@ function setActivePlace(place){
  document.title='Väderlek – '+place.name;
  $('place').textContent=place.name;
  $('todayFull').textContent=place.id==='se-orebro'?'Örebro flygplats · ESOE · uppmätt väder':place.area+' · aktuellt modellberäknat väder';
- $('longLocation').textContent='Från i morgon · alla modeller sida vid sida · '+place.name;
+ $('longLocation').textContent='Från i morgon · nederbörd per 7 dygn · '+place.name;
  $('obsFooterLabel').hidden=place.id!=='se-orebro';
  $('modeledFooterLabel').hidden=place.id==='se-orebro';
  $('citySelect').value=place.id;
