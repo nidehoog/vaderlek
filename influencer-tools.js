@@ -17,8 +17,15 @@
       azimuth: (Math.atan2(Math.sin(h), Math.cos(h) * Math.sin(phi) - Math.tan(dec) * Math.cos(phi)) / RAD + 180 + 360) % 360
     };
   }
-  function dateKey(ms, tz) {
-    return new Intl.DateTimeFormat('sv-SE', {timeZone: tz, year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date(ms));
+  let calendarFormatter, calendarZone;
+  function dateKey(ms,tz) {
+    if(!calendarFormatter||calendarZone!==tz){
+      calendarFormatter=new Intl.DateTimeFormat('sv-SE',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'});
+      calendarZone=tz;
+    }
+    const parts={};
+    for(const entry of calendarFormatter.formatToParts(ms))parts[entry.type]=entry.value;
+    return [parts.year,parts.month,parts.day].join('-');
   }
   function dayBoundary(key, tz) {
     const noon = Date.parse(key + 'T12:00:00Z');

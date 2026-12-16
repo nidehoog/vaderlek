@@ -4,7 +4,7 @@ body[data-view="influencer"] .shell > :not(.header):not(#outfitView),
 body[data-view="influencer"] .headright > :not(.citySelect):not(.nearestCity):not(.roundButton):not(.viewSelector):not(.sr) { display:none!important }
 body[data-view="influencer"] .headright { width:100%; justify-content:center }
 body[data-view="influencer"] .headright select { font-size:clamp(16px,4vw,30px); min-height:48px; max-width:42vw }
-.outfitCard { display:grid; justify-items:center; align-content:center; min-height:78svh; padding:28px 8px; margin:12px 0; border-radius:32px; background:linear-gradient(145deg,#ffe785,#ffaebd 65%,#c1adff) }
+.outfitCard { display:grid; justify-items:center; align-content:center; min-height:78vh;min-height:78svh; padding:28px 8px; margin:12px 0; border-radius:32px; background:linear-gradient(145deg,#ffe785,#ffaebd 65%,#c1adff) }
 .outfitCard:nth-child(2) { background:linear-gradient(145deg,#bfaaff,#f7cbf1) }
 .outfitCard:nth-child(3) { background:linear-gradient(145deg,#89e5ce,#eaf8a5) }
 .outfitCard h2 { font-size:clamp(32px,10vw,76px); margin:0 }

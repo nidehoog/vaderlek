@@ -1,5 +1,21 @@
-const cacheName = 'vaderlek-2.20.0-shell-v7';
-const files = ['index.html', 'svt-tv.js', 'gta-weather.js', 'gta-weather.css', 'nearest.js', 'influencer-tools.js?v=2.15.0', 'mandelbrot.js', 'fractal-worker.js', 'outfit.js?v=2.19.0', 'outfit.css?v=2.16.0', 'manifest.webmanifest', 'vadergungan-180.png', 'vadergungan-192.png', 'vadergungan-512.png'];
+const cacheName = 'vaderlek-2.21.0-shell-v8';
+const files = [
+  'index.html',
+  'nearest.js?v=2.21.0',
+  'influencer-tools.js?v=2.21.0',
+  'mandelbrot.js?v=2.21.0',
+  'outfit.js?v=2.21.0',
+  'converter.js?v=2.21.0',
+  'gta-weather.js?v=2.21.0',
+  'svt-tv.js?v=2.21.0',
+  'outfit.css?v=2.21.0',
+  'gta-weather.css?v=2.21.0',
+  'converter.json',
+  'manifest.webmanifest',
+  'vadergungan-180.png',
+  'vadergungan-192.png',
+  'vadergungan-512.png',
+];
 const assets = files.map(file => new URL(file, self.registration.scope).href);
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -9,7 +25,10 @@ self.addEventListener('install', event => {
   })());
 });
 self.addEventListener('activate', event => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(Promise.all([
+    self.clients.claim(),
+    caches.delete('vaderlek-2.20.0-shell-v7')
+  ]));
 });
 async function freshFile(request, key) {
   const cache = await caches.open(cacheName);

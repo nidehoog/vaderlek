@@ -15,7 +15,7 @@
   row.setAttribute('aria-label','SVT-kanaler');
   row.innerHTML = '<b aria-hidden="true">SVT</b>';
   controls.before(row);
-  let current, library;
+  let current;
   function stop() {
     if (!current) return;
     const {button, video, layer, hls} = current;
@@ -65,14 +65,7 @@
       play();
       return;
     }
-    library ??= window.Hls ? Promise.resolve(window.Hls) : new Promise((resolve,reject) => {
-      const script = document.createElement('script');
-      script.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.light.min.js';
-      script.onload = () => resolve(window.Hls);
-      script.onerror = () => {script.remove(); reject(new Error('HLS'));};
-      document.head.append(script);
-    }).catch(error => {library = null; throw error;});
-    library.then(Hls => {
+    loadHlsPlayer().then(Hls => {
       if (current !== session) return;
       if (!Hls?.isSupported()) return failed();
       const hls = session.hls = new Hls();

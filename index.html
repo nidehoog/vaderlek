@@ -328,14 +328,14 @@ body[data-cycle="night"] .teleInputRow input{border-color:#47738a}body[data-cycl
 .cameraExpand{flex:0 0 auto;font-size:19px;color:var(--muted)}
 .cameraNote{margin:10px 3px 0;font-size:11px;color:var(--muted);line-height:1.6}
 .cameraOpen:hover .cameraImageWrap img{transform:scale(1.025)}
-.cameraModal{padding:0;border:1px solid #61849b;border-radius:18px;width:min(98vw,1200px);max-width:1200px;max-height:96dvh;overflow:auto;background:#102334;color:#f1f7fc;box-shadow:0 28px 120px #0009}
+.cameraModal{padding:0;border:1px solid #61849b;border-radius:18px;width:min(98vw,1200px);max-width:1200px;max-height:96vh;max-height:96dvh;overflow:auto;background:#102334;color:#f1f7fc;box-shadow:0 28px 120px #0009}
 .cameraModal::backdrop{background:#020910dc;backdrop-filter:blur(5px)}
 .cameraModal[data-fallback="true"]{position:fixed;inset:2vh 1vw;display:block;z-index:1000;margin:auto}
 .cameraModalTop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 15px}
 .cameraModalTitle{font-size:16px;font-weight:830;line-height:1.4;margin:0}
 .cameraClose{background:#284860;color:white;border:1px solid #4d748e;border-radius:10px;font-size:24px;line-height:1;width:43px;height:43px;cursor:pointer;flex:none}
-.cameraModalMedia{background:#020507;display:flex;align-items:center;justify-content:center;min-height:170px;max-height:75dvh;overflow:hidden}
-.cameraModalMedia img{display:block;max-width:100%;width:auto;max-height:74dvh;object-fit:contain}
+.cameraModalMedia{background:#020507;display:flex;align-items:center;justify-content:center;min-height:170px;max-height:75vh;max-height:75dvh;overflow:hidden}
+.cameraModalMedia img{display:block;max-width:100%;width:auto;max-height:74vh;max-height:74dvh;object-fit:contain}
 .cameraModalMedia iframe{display:block;width:100%;aspect-ratio:16/9;min-height:220px;border:0;background:#000}
 .cameraModalFoot{display:flex;gap:9px;align-items:center;justify-content:space-between;padding:13px 15px;flex-wrap:wrap}
 .cameraModalFoot a,.cameraModalFoot button{background:#204963;color:#e5f5ff;border:1px solid #47718d;padding:10px 13px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:800;min-height:41px;cursor:pointer}
@@ -406,12 +406,12 @@ body[data-cycle="night"] .installOption:nth-child(2) .installTag{background:#274
 .compassDot{position:absolute;width:10px;height:10px;border:2px solid #fff;background:#284c63;border-radius:50%;left:calc(50% - 5px);top:calc(50% - 5px)}
 .windCompass small{font-size:12px!important;line-height:1.45;letter-spacing:0!important;color:#476d7d!important;text-transform:none!important;font-weight:800}
 body[data-cycle="night"] .windCompass small{color:#cff1ff!important}
-.cloudDialog{padding:0;width:min(95vw,900px);max-width:900px;max-height:96dvh;overflow:auto;border:1px solid #759cb0;border-radius:19px;background:#0b2533;color:#effbff;box-shadow:0 20px 90px #0008}
+.cloudDialog{padding:0;width:min(95vw,900px);max-width:900px;max-height:96vh;max-height:96dvh;overflow:auto;border:1px solid #759cb0;border-radius:19px;background:#0b2533;color:#effbff;box-shadow:0 20px 90px #0008}
 .cloudDialog::backdrop{background:#04101bcd;backdrop-filter:blur(4px)}
 .cloudDialogHeader{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;gap:12px}
 .cloudDialogHeader button{border:1px solid #587c91;border-radius:10px;background:#1f4c62;color:#fff;padding:11px 14px}
 .cloudDialog #cloudDialogSlot{width:min(100%,700px);margin:auto}
-.cloudDialog .map{width:100%;aspect-ratio:1.05;max-height:calc(100dvh - 160px)}
+.cloudDialog .map{width:100%;aspect-ratio:1.05;max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px)}
 .cloudDialog p{margin:10px 18px 16px;font-size:11px;color:#b6ceda}
 #map:not(.inLargeMap){cursor:zoom-in}
 #map:focus-visible{outline:3px solid #5ec1dc;outline-offset:-3px}
@@ -696,7 +696,7 @@ body[data-view="netscape"] #netscapeLegacy #legacyNow{white-space:pre-line;line-
 /* Väder 2.9.5: Text-TV finns endast för svenska orter. */
 #teletextSection[hidden],.appTabbar a[href="#teletextSection"][hidden],#netscapeLegacy li[hidden]{display:none!important}
 </style>
-<link rel="stylesheet" href="./outfit.css?v=2.16.0"><style>.longTable .weekPrecip td{text-align:left;padding:10px 12px;white-space:normal;background:var(--card);color:var(--ink)}.weekPrecip small{color:var(--muted)}</style><style>#converter{background:linear-gradient(145deg,#d9f2ff,#b9ccff);color:#182a49}#converter summary{cursor:pointer;font-weight:700}#converterBody label{display:block;margin:.5em 0}#converterBody select{max-width:75%;margin-inline-start:.5em}#converterBody{text-align:center}#converterBody iframe{display:block;width:100%;max-width:340px;margin-inline:auto;height:230px;border:0}</style><style>#fractalPanel[hidden]{display:none}#fractalCanvas{display:block;width:100%;height:52svh;background:black;touch-action:manipulation;border-radius:24px}#fractalPanel.expanded,#fractalPanel:fullscreen{position:fixed;inset:0;z-index:2147483647;background:black}#fractalPanel.expanded canvas,#fractalPanel:fullscreen canvas{height:100%;border-radius:0}</style><link rel="stylesheet" href="./gta-weather.css"><style>
+<link rel="stylesheet" href="./outfit.css?v=2.21.0"><style>.longTable .weekPrecip td{text-align:left;padding:10px 12px;white-space:normal;background:var(--card);color:var(--ink)}.weekPrecip small{color:var(--muted)}</style><style>#converter{background:linear-gradient(145deg,#d9f2ff,#b9ccff);color:#182a49}#converter summary{cursor:pointer;font-weight:700}#converterBody label{display:block;margin:.5em 0}#converterBody select{max-width:75%;margin-inline-start:.5em}#converterBody{text-align:center}#converterBody iframe{display:block;width:100%;max-width:340px;margin-inline:auto;height:230px;border:0}</style><style>#fractalPanel[hidden]{display:none}#fractalCanvas{display:block;width:100%;height:52vh;height:52svh;background:black;touch-action:manipulation;border-radius:24px}#fractalPanel.expanded,#fractalPanel:fullscreen{position:fixed;inset:0;z-index:2147483647;background:black}#fractalPanel.expanded canvas,#fractalPanel:fullscreen canvas{height:100%;border-radius:0}</style><link rel="stylesheet" href="./gta-weather.css?v=2.21.0"><style>
 .svtChannels{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(5px,2vw,12px);color:#ffdf70;font:700 1rem monospace}
 .svtChannels>b{position:absolute;right:calc(100% + .5rem)}
 /* The cabinet controls sit beside the glass on wide screens. */
@@ -708,7 +708,38 @@ body[data-view="netscape"] #netscapeLegacy #legacyNow{white-space:pre-line;line-
 .svtBroadcast video{width:100%;height:100%;min-height:0;object-fit:contain}
 .svtBroadcast p{position:absolute;top:12%;color:#fff;background:#222;padding:.5em;text-align:center}
 #teletextSection .teleControls[hidden]{display:none}
-</style></head>
+</style><style>
+/* Compact previews must leave room for both precipitation amounts. */
+#earthCityLabel, #skylineCityLabel { white-space:normal; overflow-wrap:anywhere }
+@media (min-width:781px) and (max-width:1020px) {
+  .longPreview { grid-template-columns:1fr }
+}
+@media (max-width:365px) {
+  .longPreview { padding:6px }
+  .longPreviewCard { padding:8px 6px; gap:4px }
+  .longPreviewCard .previewWeather { gap:3px }
+  .longPreviewCard .previewWeather svg { width:21px;height:21px }
+  .longPreviewCard .previewTemp { min-width:30px;padding:4px }
+}
+@media (pointer:coarse) {
+  .modelButton, .modelHeaderButton, .playButton, .teleControls button, .roundButton { min-height:44px }
+  .modelHeaderButton, .playButton, .roundButton { min-width:44px }
+  input[type=number], .headright select, #converter select { font-size:16px }
+}
+dialog:not([open]):not([data-fallback]) { display:none }
+.cloudDialog[open].fallback, .cameraModal[data-fallback] {
+ position:fixed; top:2vh; left:50%; transform:translateX(-50%); margin:0;
+ right:auto; z-index:2000; display:block; max-height:96vh; overflow:auto;
+ box-shadow:0 0 0 100vmax #031423c9
+}
+@supports not (aspect-ratio:1/1) {
+ .map { height: min(105vw,520px) }
+}
+@supports not (color: color-mix(in srgb, white, black)) {
+ .foldChevron { border:2px solid #6f97ac }
+}
+</style>
+</head>
 <body>
 <!-- All CSS, JS och app-/länkikoner finns i HTML-filen. Enbart live-data och molnbilder hämtas från nätet. -->
 <svg aria-hidden="true" class="sr" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -739,7 +770,7 @@ body[data-view="netscape"] #netscapeLegacy #legacyNow{white-space:pre-line;line-
 <div class="weightRow"><button type="button" id="weightDown" aria-label="Minska ett kilo">−</button><input id="proteinWeight" type="number" inputmode="decimal" min="1" step="any" value="70"><button type="button" id="weightUp" aria-label="Öka ett kilo">+</button></div>
 <div aria-live="polite"><strong id="proteinGoal"></strong><div id="proteinFoods"></div></div>
 
-</section><section id="fractalPanel" hidden><canvas id="fractalCanvas" aria-label="Mandelbrot"></canvas></section><details class="proteinCard" id="converter"><summary>Konverterare</summary><div id="converterBody"></div></details><small class="versionStamp">Väderlek 2.13.2</small></section><section id="netscapeLegacy" hidden aria-label="Avskalad Netscape-visning av vädret">
+</section><section id="fractalPanel" hidden><canvas id="fractalCanvas" aria-label="Mandelbrot"></canvas></section><details class="proteinCard" id="converter"><summary>Konverterare</summary><div id="converterBody"></div></details><small class="versionStamp">Väderlek 2.21.0</small></section><section id="netscapeLegacy" hidden aria-label="Avskalad Netscape-visning av vädret">
   <h2 id="legacyPlace">Örebro</h2>
   <div id="legacyNow">Aktuellt väder hämtas ...</div>
   <hr>
@@ -758,7 +789,7 @@ body[data-view="netscape"] #netscapeLegacy #legacyNow{white-space:pre-line;line-
     <li><a href="https://texttv.nu/" target="_blank" rel="noopener noreferrer">Text-TV</a></li>
     <li><a href="https://earth.google.com/" target="_blank" rel="noopener noreferrer" id="legacyEarthLink">Google earth</a></li>
   </ul>
-  <hr><p>Väderlek 2.13.2 · Uppdaterad 15 november 2026</p>
+  <hr><p>Väderlek 2.21.0 · Uppdaterad 16 december 2026</p>
 </section>
 <section id="dnsPanel" class="dnsMini" aria-label="Reservskydd" hidden>
   <span aria-hidden="true">🛡</span>
@@ -914,10 +945,57 @@ body[data-view="netscape"] #netscapeLegacy #legacyNow{white-space:pre-line;line-
   </section>
   <nav class="appTabbar" aria-label="Snabbnavigering"><a href="#now"><span>☀</span>Nu</a><a href="#cloudAside" id="cloudNavLink"><span>☁</span>Moln</a><a href="#weatherLayout"><span>▤</span>3 dygn</a><a href="#longSection"><span>▦</span>14 dygn</a><a href="#cameraSection" id="cameraNavLink"><span>📷</span>Kameror</a><a href="#resourcesSection"><span>↗</span>Länkar</a></nav>
 
-  <footer class="bottom"><div class="footerLinks"><span><span id="obsFooterLabel">Observation: <a href="https://metars.eu/" target="_blank" rel="noopener noreferrer">METAR</a> / <a href="https://www.smhi.se/" target="_blank" rel="noopener noreferrer">SMHI</a> · </span><span id="modeledFooterLabel" hidden>Aktuellt: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (modell) · </span>Prognoser: <a href="https://www.smhi.se/" target="_blank" rel="noopener noreferrer">SMHI</a> och <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (flera modeller) · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">UKMO: CC BY-SA 4.0</a></span><span class="versionStamp"> · Väderlek 2.13.2 · Uppdaterad 15 november 2026</span></div></footer>
+  <footer class="bottom"><div class="footerLinks"><span><span id="obsFooterLabel">Observation: <a href="https://metars.eu/" target="_blank" rel="noopener noreferrer">METAR</a> / <a href="https://www.smhi.se/" target="_blank" rel="noopener noreferrer">SMHI</a> · </span><span id="modeledFooterLabel" hidden>Aktuellt: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (modell) · </span>Prognoser: <a href="https://www.smhi.se/" target="_blank" rel="noopener noreferrer">SMHI</a> och <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (flera modeller) · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">UKMO: CC BY-SA 4.0</a></span><span class="versionStamp"> · Väderlek 2.21.0 · Uppdaterad 16 december 2026</span></div></footer>
 </div>
 <script>
 'use strict';
+// Older embedded browsers can discard late answers even without native cancellation.
+if(typeof window.AbortController!=='function'){
+ const fallbackSignals=new WeakSet();
+ const nativeFetch=window.fetch.bind(window);
+ window.AbortController=class {
+  constructor(){
+   this.signal=document.createDocumentFragment();
+   this.signal.aborted=false;
+   fallbackSignals.add(this.signal);
+  }
+  abort(){
+   if(this.signal.aborted)return;
+   this.signal.aborted=true;
+   this.signal.dispatchEvent(new Event('abort'));
+  }
+ };
+ window.fetch=(url,options)=>{
+  if(!fallbackSignals.has(options?.signal))return nativeFetch(url,options);
+  const {signal,...rest}=options;
+  return new Promise((resolve,reject)=>{
+   const cancel=()=>reject(new DOMException('Avbruten hämtning','AbortError'));
+   if(signal.aborted)return cancel();
+   signal.addEventListener('abort',cancel,{once:true});
+   nativeFetch(url,rest).then(resolve,reject).finally(()=>signal.removeEventListener('abort',cancel));
+  });
+ };
+}
+if(!Element.prototype.replaceChildren){
+ Object.defineProperty(Element.prototype,'replaceChildren',{configurable:true,writable:true,value:function(...nodes){
+  this.textContent='';
+  this.append(...nodes);
+ }});
+}
+let hlsPlayer;
+function loadHlsPlayer(){
+ if(window.Hls)return Promise.resolve(window.Hls);
+ if(!hlsPlayer){
+  hlsPlayer=new Promise((resolve,reject)=>{
+   const script=document.createElement('script');
+   script.src='https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.light.min.js';
+   script.onload=()=>resolve(window.Hls);
+   script.onerror=()=>{script.remove();reject(new Error('HLS'))};
+   document.head.append(script);
+  }).catch(error=>{hlsPlayer=null;throw error});
+ }
+ return hlsPlayer;
+}
 // Ortlista utan nätberoenden. Första orten är alltid Örebro.
 const RESORTS = [{"id":"sun-maspalomas","group":"sun","name":"Maspalomas · Gran Canaria","lat":27.76,"lon":-15.585,"tz":"Atlantic/Canary","nordic":false,"cloudMap":true,"area":"Spanien"},{"id":"sun-adeje","group":"sun","name":"Costa Adeje · Teneriffa","lat":28.1,"lon":-16.73,"tz":"Atlantic/Canary","nordic":false,"cloudMap":true,"area":"Spanien"},{"id":"sun-puerto-del-carmen","group":"sun","name":"Puerto del Carmen · Lanzarote","lat":28.924,"lon":-13.666,"tz":"Atlantic/Canary","nordic":false,"cloudMap":true,"area":"Spanien"},{"id":"sun-corralejo","group":"sun","name":"Corralejo · Fuerteventura","lat":28.731,"lon":-13.87,"tz":"Atlantic/Canary","nordic":false,"cloudMap":true,"area":"Spanien"},{"id":"sun-phuket","group":"sun","name":"Phuket","lat":7.89,"lon":98.39,"tz":"Asia/Bangkok","nordic":false,"cloudMap":true,"area":"Thailand"},{"id":"sun-krabi","group":"sun","name":"Ao Nang · Krabi","lat":8.036,"lon":98.823,"tz":"Asia/Bangkok","nordic":false,"cloudMap":true,"area":"Thailand"},{"id":"sun-khaolak","group":"sun","name":"Khao Lak","lat":8.65,"lon":98.25,"tz":"Asia/Bangkok","nordic":false,"cloudMap":true,"area":"Thailand"},{"id":"sun-kohsamui","group":"sun","name":"Koh Samui","lat":9.512,"lon":100.014,"tz":"Asia/Bangkok","nordic":false,"cloudMap":true,"area":"Thailand"},{"id":"sun-bangkok","group":"sun","name":"Bangkok","lat":13.756,"lon":100.502,"tz":"Asia/Bangkok","nordic":false,"cloudMap":true,"area":"Thailand"},{"id":"sun-hurghada","group":"sun","name":"Hurghada","lat":27.257,"lon":33.812,"tz":"Africa/Cairo","nordic":false,"cloudMap":true,"area":"Egypten"},{"id":"sun-sharm","group":"sun","name":"Sharm el-Sheikh","lat":27.916,"lon":34.33,"tz":"Africa/Cairo","nordic":false,"cloudMap":true,"area":"Egypten"},{"id":"sun-santa-maria","group":"sun","name":"Santa Maria · Sal","lat":16.599,"lon":-22.906,"tz":"Atlantic/Cape_Verde","nordic":false,"cloudMap":true,"area":"Kap Verde"},{"id":"sun-dubai","group":"sun","name":"Dubai","lat":25.205,"lon":55.271,"tz":"Asia/Dubai","nordic":false,"cloudMap":true,"area":"Förenade Arabemiraten"},{"id":"sun-punta-cana","group":"sun","name":"Punta Cana","lat":18.56,"lon":-68.372,"tz":"America/Santo_Domingo","nordic":false,"cloudMap":true,"area":"Dominikanska republiken"},{"id":"sun-cancun","group":"sun","name":"Cancún","lat":21.161,"lon":-86.851,"tz":"America/Cancun","nordic":false,"cloudMap":true,"area":"Mexiko"},{"id":"sun-phu-quoc","group":"sun","name":"Phú Quốc","lat":10.29,"lon":103.98,"tz":"Asia/Ho_Chi_Minh","nordic":false,"cloudMap":true,"area":"Vietnam"},{"id":"sun-agadir","group":"sun","name":"Agadir","lat":30.427,"lon":-9.598,"tz":"Africa/Casablanca","nordic":false,"cloudMap":true,"area":"Marocko"},{"id":"sun-kololi","group":"sun","name":"Kololi","lat":13.45,"lon":-16.72,"tz":"Africa/Banjul","nordic":false,"cloudMap":true,"area":"Gambia"},{"id":"sun-male","group":"sun","name":"Malé · Maldiverna","lat":4.176,"lon":73.509,"tz":"Indian/Maldives","nordic":false,"cloudMap":true,"area":"Maldiverna"},{"id":"sun-seminyak","group":"sun","name":"Seminyak · Bali","lat":-8.685,"lon":115.163,"tz":"Asia/Makassar","nordic":false,"cloudMap":true,"area":"Indonesien"}];
 const PLACES = [{"id":"se-orebro","group":"se","name":"Örebro","lat":59.2753,"lon":15.2134,"tz":"Europe/Stockholm","nordic":true,"area":"Örebro län"},{"id":"se-stockholm","group":"se","name":"Stockholm","lat":59.3293,"lon":18.0686,"tz":"Europe/Stockholm","nordic":true,"area":"Stockholms län"},{"id":"se-uppsala","group":"se","name":"Uppsala","lat":59.8586,"lon":17.6389,"tz":"Europe/Stockholm","nordic":true,"area":"Uppsala län"},{"id":"se-eskilstuna","group":"se","name":"Eskilstuna","lat":59.3666,"lon":16.5077,"tz":"Europe/Stockholm","nordic":true,"area":"Södermanlands län"},{"id":"se-linkoping","group":"se","name":"Linköping","lat":58.4108,"lon":15.6214,"tz":"Europe/Stockholm","nordic":true,"area":"Östergötlands län"},{"id":"se-jonkoping","group":"se","name":"Jönköping","lat":57.7826,"lon":14.1618,"tz":"Europe/Stockholm","nordic":true,"area":"Jönköpings län"},{"id":"se-vaxjo","group":"se","name":"Växjö","lat":56.879,"lon":14.8059,"tz":"Europe/Stockholm","nordic":true,"area":"Kronobergs län"},{"id":"se-kalmar","group":"se","name":"Kalmar","lat":56.6634,"lon":16.3568,"tz":"Europe/Stockholm","nordic":true,"area":"Kalmar län"},{"id":"se-visby","group":"se","name":"Visby","lat":57.6348,"lon":18.2948,"tz":"Europe/Stockholm","nordic":true,"area":"Gotlands län"},{"id":"se-karlskrona","group":"se","name":"Karlskrona","lat":56.1612,"lon":15.5869,"tz":"Europe/Stockholm","nordic":true,"area":"Blekinge län"},{"id":"se-malmo","group":"se","name":"Malmö","lat":55.6049,"lon":13.0038,"tz":"Europe/Stockholm","nordic":true,"area":"Skåne län"},{"id":"se-halmstad","group":"se","name":"Halmstad","lat":56.6745,"lon":12.8578,"tz":"Europe/Stockholm","nordic":true,"area":"Hallands län"},{"id":"se-goteborg","group":"se","name":"Göteborg","lat":57.7089,"lon":11.9746,"tz":"Europe/Stockholm","nordic":true,"area":"Västra Götalands län"},{"id":"se-karlstad","group":"se","name":"Karlstad","lat":59.3793,"lon":13.5036,"tz":"Europe/Stockholm","nordic":true,"area":"Värmlands län"},{"id":"se-vasteras","group":"se","name":"Västerås","lat":59.6099,"lon":16.5448,"tz":"Europe/Stockholm","nordic":true,"area":"Västmanlands län"},{"id":"se-borlange","group":"se","name":"Borlänge","lat":60.4858,"lon":15.4365,"tz":"Europe/Stockholm","nordic":true,"area":"Dalarnas län"},{"id":"se-gavle","group":"se","name":"Gävle","lat":60.6749,"lon":17.1413,"tz":"Europe/Stockholm","nordic":true,"area":"Gävleborgs län"},{"id":"se-sundsvall","group":"se","name":"Sundsvall","lat":62.3908,"lon":17.3069,"tz":"Europe/Stockholm","nordic":true,"area":"Västernorrlands län"},{"id":"se-ostersund","group":"se","name":"Östersund","lat":63.1792,"lon":14.6357,"tz":"Europe/Stockholm","nordic":true,"area":"Jämtlands län"},{"id":"se-umea","group":"se","name":"Umeå","lat":63.8258,"lon":20.263,"tz":"Europe/Stockholm","nordic":true,"area":"Västerbottens län"},{"id":"se-lulea","group":"se","name":"Luleå","lat":65.5848,"lon":22.1547,"tz":"Europe/Stockholm","nordic":true,"area":"Norrbottens län"},{"id":"eu-amsterdam","group":"eu","name":"Amsterdam","lat":52.3676,"lon":4.9041,"tz":"Europe/Amsterdam","nordic":false,"area":"Nederländerna"},{"id":"eu-andorra-la-vella","group":"eu","name":"Andorra la Vella","lat":42.5063,"lon":1.5218,"tz":"Europe/Andorra","nordic":false,"area":"Andorra"},{"id":"eu-ankara","group":"eu","name":"Ankara","lat":39.9334,"lon":32.8597,"tz":"Europe/Istanbul","nordic":false,"area":"Turkiet"},{"id":"eu-aten","group":"eu","name":"Aten","lat":37.9838,"lon":23.7275,"tz":"Europe/Athens","nordic":false,"area":"Grekland"},{"id":"eu-baku","group":"eu","name":"Baku","lat":40.4093,"lon":49.8671,"tz":"Asia/Baku","nordic":false,"area":"Azerbajdzjan"},{"id":"eu-belgrad","group":"eu","name":"Belgrad","lat":44.7866,"lon":20.4489,"tz":"Europe/Belgrade","nordic":false,"area":"Serbien"},{"id":"eu-berlin","group":"eu","name":"Berlin","lat":52.52,"lon":13.405,"tz":"Europe/Berlin","nordic":false,"area":"Tyskland"},{"id":"eu-bern","group":"eu","name":"Bern","lat":46.948,"lon":7.4474,"tz":"Europe/Zurich","nordic":false,"area":"Schweiz"},{"id":"eu-bratislava","group":"eu","name":"Bratislava","lat":48.1486,"lon":17.1077,"tz":"Europe/Bratislava","nordic":false,"area":"Slovakien"},{"id":"eu-bryssel","group":"eu","name":"Bryssel","lat":50.8503,"lon":4.3517,"tz":"Europe/Brussels","nordic":false,"area":"Belgien"},{"id":"eu-budapest","group":"eu","name":"Budapest","lat":47.4979,"lon":19.0402,"tz":"Europe/Budapest","nordic":false,"area":"Ungern"},{"id":"eu-bukarest","group":"eu","name":"Bukarest","lat":44.4268,"lon":26.1025,"tz":"Europe/Bucharest","nordic":false,"area":"Rumänien"},{"id":"eu-chisinău","group":"eu","name":"Chișinău","lat":47.0105,"lon":28.8638,"tz":"Europe/Chisinau","nordic":false,"area":"Moldavien"},{"id":"eu-dublin","group":"eu","name":"Dublin","lat":53.3498,"lon":-6.2603,"tz":"Europe/Dublin","nordic":false,"area":"Irland"},{"id":"eu-helsingfors","group":"eu","name":"Helsingfors","lat":60.1699,"lon":24.9384,"tz":"Europe/Helsinki","nordic":true,"area":"Finland"},{"id":"eu-kiev","group":"eu","name":"Kiev","lat":50.4501,"lon":30.5234,"tz":"Europe/Kyiv","nordic":false,"area":"Ukraina"},{"id":"eu-köpenhamn","group":"eu","name":"Köpenhamn","lat":55.6761,"lon":12.5683,"tz":"Europe/Copenhagen","nordic":true,"area":"Danmark"},{"id":"eu-lissabon","group":"eu","name":"Lissabon","lat":38.7223,"lon":-9.1393,"tz":"Europe/Lisbon","nordic":false,"area":"Portugal"},{"id":"eu-ljubljana","group":"eu","name":"Ljubljana","lat":46.0569,"lon":14.5058,"tz":"Europe/Ljubljana","nordic":false,"area":"Slovenien"},{"id":"eu-london","group":"eu","name":"London","lat":51.5074,"lon":-0.1278,"tz":"Europe/London","nordic":false,"area":"Storbritannien"},{"id":"eu-luxemburg","group":"eu","name":"Luxemburg","lat":49.6116,"lon":6.1319,"tz":"Europe/Luxembourg","nordic":false,"area":"Luxemburg"},{"id":"eu-madrid","group":"eu","name":"Madrid","lat":40.4168,"lon":-3.7038,"tz":"Europe/Madrid","nordic":false,"area":"Spanien"},{"id":"eu-minsk","group":"eu","name":"Minsk","lat":53.9006,"lon":27.559,"tz":"Europe/Minsk","nordic":false,"area":"Belarus"},{"id":"eu-monaco","group":"eu","name":"Monaco","lat":43.7384,"lon":7.4246,"tz":"Europe/Monaco","nordic":false,"area":"Monaco"},{"id":"eu-moskva","group":"eu","name":"Moskva","lat":55.7558,"lon":37.6173,"tz":"Europe/Moscow","nordic":false,"area":"Ryssland"},{"id":"eu-nicosia","group":"eu","name":"Nicosia","lat":35.1856,"lon":33.3823,"tz":"Asia/Nicosia","nordic":false,"area":"Cypern"},{"id":"eu-oslo","group":"eu","name":"Oslo","lat":59.9139,"lon":10.7522,"tz":"Europe/Oslo","nordic":true,"area":"Norge"},{"id":"eu-paris","group":"eu","name":"Paris","lat":48.8566,"lon":2.3522,"tz":"Europe/Paris","nordic":false,"area":"Frankrike"},{"id":"eu-podgorica","group":"eu","name":"Podgorica","lat":42.4304,"lon":19.2594,"tz":"Europe/Podgorica","nordic":false,"area":"Montenegro"},{"id":"eu-prag","group":"eu","name":"Prag","lat":50.0755,"lon":14.4378,"tz":"Europe/Prague","nordic":false,"area":"Tjeckien"},{"id":"eu-pristina","group":"eu","name":"Pristina","lat":42.6629,"lon":21.1655,"tz":"Europe/Belgrade","nordic":false,"area":"Kosovo"},{"id":"eu-reykjavik","group":"eu","name":"Reykjavík","lat":64.1466,"lon":-21.9426,"tz":"Atlantic/Reykjavik","nordic":true,"area":"Island"},{"id":"eu-riga","group":"eu","name":"Riga","lat":56.9496,"lon":24.1052,"tz":"Europe/Riga","nordic":false,"area":"Lettland"},{"id":"eu-rom","group":"eu","name":"Rom","lat":41.9028,"lon":12.4964,"tz":"Europe/Rome","nordic":false,"area":"Italien"},{"id":"eu-san-marino","group":"eu","name":"San Marino","lat":43.9424,"lon":12.4578,"tz":"Europe/San_Marino","nordic":false,"area":"San Marino"},{"id":"eu-sarajevo","group":"eu","name":"Sarajevo","lat":43.8563,"lon":18.4131,"tz":"Europe/Sarajevo","nordic":false,"area":"Bosnien och Hercegovina"},{"id":"eu-skopje","group":"eu","name":"Skopje","lat":41.9973,"lon":21.428,"tz":"Europe/Skopje","nordic":false,"area":"Nordmakedonien"},{"id":"eu-sofia","group":"eu","name":"Sofia","lat":42.6977,"lon":23.3219,"tz":"Europe/Sofia","nordic":false,"area":"Bulgarien"},{"id":"eu-stockholm","group":"eu","name":"Stockholm","lat":59.3293,"lon":18.0686,"tz":"Europe/Stockholm","nordic":true,"area":"Sverige"},{"id":"eu-tallinn","group":"eu","name":"Tallinn","lat":59.437,"lon":24.7536,"tz":"Europe/Tallinn","nordic":false,"area":"Estland"},{"id":"eu-tbilisi","group":"eu","name":"Tbilisi","lat":41.7151,"lon":44.8271,"tz":"Asia/Tbilisi","nordic":false,"area":"Georgien"},{"id":"eu-tirana","group":"eu","name":"Tirana","lat":41.3275,"lon":19.8187,"tz":"Europe/Tirane","nordic":false,"area":"Albanien"},{"id":"eu-vaduz","group":"eu","name":"Vaduz","lat":47.141,"lon":9.5209,"tz":"Europe/Vaduz","nordic":false,"area":"Liechtenstein"},{"id":"eu-valletta","group":"eu","name":"Valletta","lat":35.8992,"lon":14.5141,"tz":"Europe/Malta","nordic":false,"area":"Malta"},{"id":"eu-vatikanstaden","group":"eu","name":"Vatikanstaden","lat":41.9029,"lon":12.4534,"tz":"Europe/Vatican","nordic":false,"area":"Vatikanstaten"},{"id":"eu-vilnius","group":"eu","name":"Vilnius","lat":54.6872,"lon":25.2797,"tz":"Europe/Vilnius","nordic":false,"area":"Litauen"},{"id":"eu-warszawa","group":"eu","name":"Warszawa","lat":52.2297,"lon":21.0122,"tz":"Europe/Warsaw","nordic":false,"area":"Polen"},{"id":"eu-wien","group":"eu","name":"Wien","lat":48.2082,"lon":16.3738,"tz":"Europe/Vienna","nordic":false,"area":"Österrike"},{"id":"eu-zagreb","group":"eu","name":"Zagreb","lat":45.815,"lon":15.9819,"tz":"Europe/Zagreb","nordic":false,"area":"Kroatien"},{"id":"eu-jerevan","group":"eu","name":"Jerevan","lat":40.1792,"lon":44.4991,"tz":"Asia/Yerevan","nordic":false,"area":"Armenien"},{"id":"world-abu-dhabi","group":"world","name":"Abu Dhabi","lat":24.4539,"lon":54.3773,"tz":"Asia/Dubai","nordic":false,"area":"Förenade Arabemiraten"},{"id":"world-bangkok","group":"world","name":"Bangkok","lat":13.7563,"lon":100.5018,"tz":"Asia/Bangkok","nordic":false,"area":"Thailand"},{"id":"world-beijing","group":"world","name":"Beijing","lat":39.9042,"lon":116.4074,"tz":"Asia/Shanghai","nordic":false,"area":"Kina"},{"id":"world-bogotá","group":"world","name":"Bogotá","lat":4.711,"lon":-74.0721,"tz":"America/Bogota","nordic":false,"area":"Colombia"},{"id":"world-brasília","group":"world","name":"Brasília","lat":-15.7939,"lon":-47.8828,"tz":"America/Sao_Paulo","nordic":false,"area":"Brasilien"},{"id":"world-buenos-aires","group":"world","name":"Buenos Aires","lat":-34.6037,"lon":-58.3816,"tz":"America/Argentina/Buenos_Aires","nordic":false,"area":"Argentina"},{"id":"world-canberra","group":"world","name":"Canberra","lat":-35.2809,"lon":149.13,"tz":"Australia/Sydney","nordic":false,"area":"Australien"},{"id":"world-hanoi","group":"world","name":"Hanoi","lat":21.0278,"lon":105.8342,"tz":"Asia/Bangkok","nordic":false,"area":"Vietnam"},{"id":"world-jakarta","group":"world","name":"Jakarta","lat":-6.2088,"lon":106.8456,"tz":"Asia/Jakarta","nordic":false,"area":"Indonesien"},{"id":"world-kairo","group":"world","name":"Kairo","lat":30.0444,"lon":31.2357,"tz":"Africa/Cairo","nordic":false,"area":"Egypten"},{"id":"world-lima","group":"world","name":"Lima","lat":-12.0464,"lon":-77.0428,"tz":"America/Lima","nordic":false,"area":"Peru"},{"id":"world-mexico-city","group":"world","name":"Mexico City","lat":19.4326,"lon":-99.1332,"tz":"America/Mexico_City","nordic":false,"area":"Mexiko"},{"id":"world-nairobi","group":"world","name":"Nairobi","lat":-1.2921,"lon":36.8219,"tz":"Africa/Nairobi","nordic":false,"area":"Kenya"},{"id":"world-new-delhi","group":"world","name":"New Delhi","lat":28.6139,"lon":77.209,"tz":"Asia/Kolkata","nordic":false,"area":"Indien"},{"id":"world-ottawa","group":"world","name":"Ottawa","lat":45.4215,"lon":-75.6972,"tz":"America/Toronto","nordic":false,"area":"Kanada"},{"id":"world-pretoria","group":"world","name":"Pretoria","lat":-25.7479,"lon":28.2293,"tz":"Africa/Johannesburg","nordic":false,"area":"Sydafrika"},{"id":"world-riyadh","group":"world","name":"Riyadh","lat":24.7136,"lon":46.6753,"tz":"Asia/Riyadh","nordic":false,"area":"Saudiarabien"},{"id":"world-santiago","group":"world","name":"Santiago","lat":-33.4489,"lon":-70.6693,"tz":"America/Santiago","nordic":false,"area":"Chile"},{"id":"world-seoul","group":"world","name":"Seoul","lat":37.5665,"lon":126.978,"tz":"Asia/Seoul","nordic":false,"area":"Sydkorea"},{"id":"world-singapore","group":"world","name":"Singapore","lat":1.3521,"lon":103.8198,"tz":"Asia/Singapore","nordic":false,"area":"Singapore"},{"id":"world-tokyo","group":"world","name":"Tokyo","lat":35.6762,"lon":139.6503,"tz":"Asia/Tokyo","nordic":false,"area":"Japan"},{"id":"world-washington-dc","group":"world","name":"Washington D.C.","lat":38.9072,"lon":-77.0369,"tz":"America/New_York","nordic":false,"area":"USA"},{"id":"world-wellington","group":"world","name":"Wellington","lat":-41.2866,"lon":174.7767,"tz":"Pacific/Auckland","nordic":false,"area":"Nya Zeeland"}];
@@ -955,7 +1033,16 @@ let longDatasets={}, longToken=0, longLoading=false;
 
 const $ = id => document.getElementById(id);
 let fmtHour,fmtDate,fmtLong,fmtWeek;
+const modelHours = new Map();
+const localMidnights = new Map();
+let modelIndexes = new WeakMap();
+function clearForecastIndexes(){
+ modelHours.clear();
+ localMidnights.clear();
+ modelIndexes = new WeakMap();
+}
 function setTimeZone(tz){
+ clearForecastIndexes();
  TZ=tz;
  fmtHour=new Intl.DateTimeFormat('sv-SE',{timeZone:TZ,hour:'2-digit',minute:'2-digit'});
  fmtDate=new Intl.DateTimeFormat('sv-SE',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'});
@@ -973,7 +1060,30 @@ const dateKey=d=>fmtDate.format(d).split('-').length===3?fmtDate.format(d):new I
 function ymd(date){let p=fmtDate.formatToParts(date);let o={};for(const a of p)o[a.type]=a.value;return `${o.year}-${o.month}-${o.day}`}
 function localHour(date){let p=fmtHour.formatToParts(date);return Number(p.find(x=>x.type==='hour').value)%24}
 function addDate(iso,days){const [y,m,d]=iso.split('-').map(Number);return new Date(Date.UTC(y,m-1,d+days)).toISOString().slice(0,10)}
-function tomorrowDates(){return Array.from({length:3},(_,i)=>addDate(ymd(new Date()),i))}
+function tomorrowDates(){
+ const today=ymd(new Date());
+ return Array.from({length:3},(_,i)=>addDate(today,i));
+}
+function modelIndex(rows) {
+ let index=modelIndexes.get(rows);
+ if(index)return index;
+ index={byDay:new Map(), byTime:new Map(), summaries:new Map(), totals:new Map()};
+ for(const row of rows) {
+  const stamp=+row.t;
+  let local=modelHours.get(stamp);
+  if(!local){
+   local={date:ymd(row.t),hour:localHour(row.t)};
+   modelHours.set(stamp,local);
+  }
+  if(!index.byDay.has(local.date))index.byDay.set(local.date,[]);
+  index.byDay.get(local.date).push(row);
+  index.byTime.set(stamp,row);
+ }
+ modelIndexes.set(rows,index);
+ return index;
+}
+function rowHour(row){return modelHours.get(+row.t).hour}
+
 function niceDay(iso,i){return i===0?'Idag':i===1?'Imorgon':CAL_WEEK.format(new Date(iso+'T12:00:00Z')).replace(/^./,c=>c.toUpperCase())}
 function niceDate(iso){return CAL_DATE.format(new Date(iso+'T12:00:00Z'))}
 function ico(id,cls=''){return `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true"><use href="#wx-${id}"/></svg>`}
@@ -997,24 +1107,61 @@ function makeUrl(id){
  if(id==='smhi')return `https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1/geotype/point/lon/${PLACE.lon}/lat/${PLACE.lat}/data.json`;
  const model=id==='ecmwf'?'ecmwf_ifs025':id==='gfs'?'ncep_gfs_seamless':PLACE.nordic?'icon_eu':'icon_seamless';const p=new URLSearchParams({latitude:PLACE.lat,longitude:PLACE.lon,models:model,hourly:'temperature_2m,precipitation,snowfall,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,cloud_cover',wind_speed_unit:'kmh',timezone:'GMT',forecast_days:'5'});return 'https://api.open-meteo.com/v1/forecast?'+p.toString();
 }
-async function fetchJSON(url,timeout=15000){const ctrl=new AbortController();const tm=setTimeout(()=>ctrl.abort(),timeout);try{const r=await fetch(url,{signal:ctrl.signal,cache:'no-store'});if(!r.ok)throw Error(`HTTP ${r.status}`);const j=await r.json();if(j.error)throw Error(j.reason||'Datakälla gav fel');return j}finally{clearTimeout(tm)}}
-async function fetchForecastJSON(url,timeout){
- let j;
- try { j=await fetchJSON(url,timeout); }
- catch (error) {
+let weatherSession=new AbortController();
+function cancelWeatherRequests(){
+ weatherSession.abort();
+ weatherSession=new AbortController();
+}
+async function fetchJSON(url,timeout=15000,session=weatherSession.signal){
+ if(session.aborted)throw new DOMException('Avbruten hämtning','AbortError');
+ const controller=new AbortController();
+ const cancel=()=>controller.abort();
+ session.addEventListener('abort',cancel,{once:true});
+ const timer=setTimeout(cancel,timeout);
+ try{
+  const response=await fetch(url,{signal:controller.signal,cache:'no-store'});
+  if(!response.ok){
+   const error=new Error('HTTP '+response.status);
+   error.status=response.status;
+   throw error;
+  }
+  const data=await response.json();
+  if(data.error)throw new Error(data.reason||'Datakälla gav fel');
+  return data;
+ }finally{
+  clearTimeout(timer);
+  session.removeEventListener('abort',cancel);
+ }
+}
+async function forecastRows(src,url,timeout){
+ const signal=weatherSession.signal;
+ let data;
+ try{
+  data=await fetchJSON(url,timeout,signal);
+ }catch(error){
+  // A variable may be unsupported. Never repeat a cancelled or rate-limited request.
+  if(signal.aborted || !([400,422].includes(error.status)||/snowfall/i.test(error.message)))throw error;
   const fallback=new URL(url);
   const fields=fallback.searchParams.get('hourly');
   if(!fields?.includes('snowfall'))throw error;
   fallback.searchParams.set('hourly',fields.split(',').filter(k=>k!=='snowfall').join(','));
-  j=await fetchJSON(fallback.href,timeout);
+  data=await fetchJSON(fallback.href,timeout,signal);
  }
- return j;
+ const rows=src.id==='smhi'?(data.timeSeries||[]).map(rowFromSmhi):
+   (data.hourly?.time||[]).map((_,i)=>rowFromOM(data,i));
+ return rows.filter(r=>Number.isFinite(+r.t)&&r.temp!==null);
 }
-async function getSource(src){let j=await fetchForecastJSON(makeUrl(src.id));let rows=src.id==='smhi'?(j.timeSeries||[]).map(rowFromSmhi):(j.hourly?.time||[]).map((_,i)=>rowFromOM(j,i));rows=rows.filter(r=>Number.isFinite(r.t.getTime())&&r.temp!==null);if(rows.length<3)throw Error('För få tidssteg');return rows}
+async function getSource(src){
+ const rows=await forecastRows(src,makeUrl(src.id),15000);
+ if(rows.length<3)throw Error('För få tidssteg');
+ return rows;
+}
 // Ett värde per fyratimmarsblock, beräknat enbart från riktiga prognosrader.
 function sampleForSlot(rows,key,fromHour){
  if(!rows?.length)return null;
- const arr=rows.filter(r=>ymd(r.t)===key&&localHour(r.t)>=fromHour&&localHour(r.t)<fromHour+4);
+ const day=modelIndex(rows).byDay.get(key);
+ if(!day)return null;
+ const arr=day.filter(row=>rowHour(row)>=fromHour && rowHour(row)<fromHour+4);
  if(!arr.length)return null;
  const valid=k=>arr.map(v=>v[k]).filter(Number.isFinite);
  const ts=valid('temp'),rain=valid('rain'),wind=valid('wind'),cloud=valid('cloud');
@@ -1023,7 +1170,7 @@ function sampleForSlot(rows,key,fromHour){
  const wet=arr.filter(r=>['rain','snow','sleet','thunder'].includes(r.kind));
  if(wet.length>=Math.ceil(arr.length*.34))kind=wet.sort((a,b)=>(b.rain??0)-(a.rain??0))[0].kind;
  // Visa inte en summerad nederbörd om de flesta timsteg saknas.
- const hours=new Set(arr.filter(r=>r.rain!==null).map(r=>localHour(r.t)));
+ const hours=new Set(arr.filter(r=>r.rain!==null).map(rowHour));
  const amount=hours.size>=3?rain.reduce((a,b)=>a+b,0):null;
  return {rows:arr,temp:ts.length?mean(ts):null,rain:amount,wind:wind.length?mean(wind):null,
   dir:arr.find(r=>r.dir!==null)?.dir??null,cloud:cloud.length?mean(cloud):null,kind};
@@ -1310,19 +1457,42 @@ function renderDays(){
  themeFromForecast();
 
 }
+// One paint for all forecast answers that arrived during the same frame.
+let pendingForecastPaint=false, shortDirty=false, longDirty=false;
+function queueForecastPaint(short,long){
+ shortDirty=shortDirty||short;
+ longDirty=longDirty||long;
+ if(pendingForecastPaint)return;
+ pendingForecastPaint=true;
+ requestAnimationFrame(()=>{
+  pendingForecastPaint=false;
+  if(shortDirty)renderDays();
+  if(longDirty)renderLongDays();
+  shortDirty=longDirty=false;
+ });
+}
 async function updateForecast(){
- const seq=++refreshToken;datasets={};
-
- renderDays();
+ const seq=++refreshToken;
+ datasets={};
+ queueForecastPaint(true,false);
  await Promise.all(shortSources().map(async src=>{
-  try{const rows=await getSource(src);if(seq!==refreshToken)return;datasets[src.id]=rows;if(src.id==='smhi'){longDatasets.smhi=rows;renderLongDays()}}
-  catch(e){console.warn('Prognos saknas från',src.name,e.message)}
-  if(seq===refreshToken)renderDays();
+  try{
+   const rows=await getSource(src);
+   if(seq!==refreshToken)return;
+   datasets[src.id]=rows;
+   if(src.id==='smhi')longDatasets.smhi=rows;
+   queueForecastPaint(true,src.id==='smhi');
+  }catch(error){
+   if(seq===refreshToken)console.warn('Prognos saknas från',src.name,error.message);
+  }
  }));
 }
 
 // Separat 14-dygnstabell. Använder samma icke-nyckelbaserade väder-API:er som den korta prognosen.
-function next14Dates(){return Array.from({length:14},(_,i)=>addDate(ymd(new Date()),i+1))}
+function next14Dates(){
+ const today=ymd(new Date());
+ return Array.from({length:14},(_,i)=>addDate(today,i+1));
+}
 function makeLongUrl(src){
  if(src.id==='smhi')return makeUrl('smhi');
  const params=new URLSearchParams({latitude:String(PLACE.lat),longitude:String(PLACE.lon),models:src.model,
@@ -1331,22 +1501,24 @@ function makeLongUrl(src){
  return (src.ensemble?'https://ensemble-api.open-meteo.com/v1/ensemble?':'https://api.open-meteo.com/v1/forecast?')+params;
 }
 async function fetchLongModel(src){
- const url=makeLongUrl(src);
- const j=await fetchForecastJSON(url,25000);
- let rows=src.id==='smhi'?(j.timeSeries||[]).map(rowFromSmhi):(j.hourly?.time||[]).map((_,i)=>rowFromOM(j,i));
- rows=rows.filter(r=>Number.isFinite(r.t.getTime())&&r.temp!==null);
+ const rows=await forecastRows(src,makeLongUrl(src),25000);
  if(!rows.length)throw Error('Prognosen saknar temperaturer');
  return rows;
 }
 // Ikonen använder huvudsakligen dagtid, men temperatur / regn / vind avser dygnet.
 function summarizeLongDay(rows,key,isEnsemble){
  if(!rows?.length)return null;
- const records=rows.filter(r=>ymd(r.t)===key);
+ const data=modelIndex(rows);
+ const id=key+(isEnsemble?':ensemble':':model');
+ if(!data.summaries.has(id))data.summaries.set(id,summarizeRecords(data.byDay.get(key)||[],isEnsemble));
+ return data.summaries.get(id);
+}
+function summarizeRecords(records,isEnsemble){
  if(records.length<2)return null;
  const vals=k=>records.map(x=>x[k]).filter(Number.isFinite);
  const temps=vals('temp'),winds=vals('wind'),clouds=vals('cloud'),rains=vals('rain');
  if(!temps.length)return null;
- let daylight=records.filter(r=>{const h=localHour(r.t);return h>=9&&h<=17});
+ let daylight=records.filter(r=>{const h=rowHour(r);return h>=9&&h<=17});
  if(!daylight.length)daylight=records;
  // Ensembles rapporterar ett medel av väderkoder, som inte är en diskret vädertyp.
  // Här används därför nederbörd och molnighet till en förenklad ikon.
@@ -1417,7 +1589,12 @@ function renderLongPreview(){
 function weekTotals(rows, start, end) {
  if (!rows) return null;
  const hour = 3600000;
- const stamps = new Map(rows.map(row => [+row.t,row]));
+ const data=modelIndex(rows);
+ const key=start+':'+end;
+ if(!data.totals.has(key))data.totals.set(key,precipitationForPeriod(data.byTime,start,end,hour));
+ return data.totals.get(key);
+}
+function precipitationForPeriod(stamps,start,end,hour){
  let rain = 0, snow = 0;
  // Each precipitation amount belongs to the preceding hour.
  for (let t=(Math.floor(start/hour)+1)*hour; t<=Math.ceil(end/hour)*hour; t+=hour) {
@@ -1435,11 +1612,13 @@ function weekTotals(rows, start, end) {
  return {rain,snow};
 }
 function weekMidnight(key) {
+ if(localMidnights.has(key))return localMidnights.get(key);
  let lo=Date.parse(key+'T00:00:00Z')-86400000, hi=lo+172800000;
  while (hi-lo>1) {
   const mid=Math.floor((lo+hi)/2);
   if (ymd(new Date(mid))<key) lo=mid; else hi=mid;
  }
+ localMidnights.set(key,hi);
  return hi;
 }
 function compactPrecip(models, forecasts, first, last) {
@@ -1471,6 +1650,10 @@ function weekRow(dates, number) {
  return '<tr class="weekPrecip"><td colspan="'+(LONG_MODELS.length+2)+'"><strong>'+label+' · Nederbörd</strong><br>'+summary+(count?'<br><small title="'+modelNames+'">Medelmängd · '+count+' av '+LONG_MODELS.length+' modeller täcker veckan. Procent = andel som väntar regn respektive snö.</small>':'')+'</td></tr>';
 }
 function renderLongDays(){
+ renderLongPreview();
+ if(!$('longExpanded').hidden)renderLongTable();
+}
+function renderLongTable(){
  const days=next14Dates();
  const thead=LONG_MODELS.map(m=>`<th scope="col"><button type="button" class="modelHeaderButton" data-model="${m.id}" aria-controls="sourceDetail" aria-expanded="${chosenModel===m.id}" title="Läs om ${m.label}">${m.label}<span class="modelCaption">${m.sub}</span></button></th>`).join('');
  const body=days.map((key,i)=>{
@@ -1482,18 +1665,32 @@ function renderLongDays(){
   return `<tr><td class="dateCol"><span class="dayWord">${day[0].toUpperCase()+day.slice(1)}</span><span class="dayNumber">${date}</span></td>${cells}<td class="scoreCol" title="Viktad jämförelse mellan olika modellfamiljer, inte träffsannolikhet"><span class="longScore ${score===null?'missing':''}">${score===null?'—':score+' %'}</span></td></tr>`+(i===6||i===13?weekRow(days.slice(i-6,i+1),i===6?1:2):'');
  }).join('');
  $('longDays').innerHTML=`<table class="longTable" aria-label="14 dagars prognoser för vald ort med viktad enighet"><thead><tr><th scope="col" class="dayH">Dag</th>${thead}<th scope="col" class="scoreH">Enighet</th></tr></thead><tbody>${body}</tbody></table>`;
- renderLongPreview();
-
 }
 async function updateLongRange(){
- const seq=++longToken;longDatasets={};longLoading=true;renderLongDays();
- await Promise.all(LONG_MODELS.filter(x=>x.id!=='smhi').map(async model=>{
-  try{const data=await fetchLongModel(model);if(seq===longToken)longDatasets[model.id]=data;}
-  catch(e){console.warn('14 dygn:',model.label,e.message)}
-  if(seq===longToken)renderLongDays();
- }));
+ const seq=++longToken;
+ longDatasets={};
+ longLoading=true;
+ queueForecastPaint(false,true);
+ // Fetch a few independent models at once. A slow model never blocks all the others.
+ const models=LONG_MODELS.filter(x=>x.id!=='smhi');
+ let next=0;
+ async function worker(){
+  while(seq===longToken && next<models.length){
+   const model=models[next++];
+   try{
+    const rows=await fetchLongModel(model);
+    if(seq!==longToken)return;
+    longDatasets[model.id]=rows;
+    queueForecastPaint(false,true);
+   }catch(error){
+    if(seq===longToken)console.warn('14 dygn:',model.label,error.message);
+   }
+  }
+ }
+ await Promise.all(Array.from({length:4},worker));
  if(seq!==longToken)return;
- longLoading=false;renderLongDays();
+ longLoading=false;
+ queueForecastPaint(false,true);
 }
 
 // Beskrivningarna handlar om prognoskällor och deras begränsningar, inte om vem som alltid vinner.
@@ -1527,10 +1724,10 @@ function chooseModel(id){
  const info=MODEL_INFO[chosenModel];
  $('sourceDetailOrigin').textContent=info.origin;
  $('sourceDetailTitle').textContent=info.title;
- $('sourceDetailIntro').textContent=info.intro.replaceAll('Örebro','den valda orten');
- $('sourceDetailStrengths').textContent=info.strengths.replaceAll('Örebro','den valda orten');
- $('sourceDetailWeaknesses').textContent=info.weaknesses.replaceAll('Örebro','den valda orten');
- $('sourceDetailUse').textContent=chosenModel==='smhi'&&!PLACE.nordic?'SMHI är främst avsedd för Norden och omkringliggande områden. Där prognosen saknas visas ett streck; jämför då ECMWF, GFS och ICON.':info.use.replaceAll('Örebro','den valda orten');
+ $('sourceDetailIntro').textContent=info.intro.replace(/Örebro/g,'den valda orten');
+ $('sourceDetailStrengths').textContent=info.strengths.replace(/Örebro/g,'den valda orten');
+ $('sourceDetailWeaknesses').textContent=info.weaknesses.replace(/Örebro/g,'den valda orten');
+ $('sourceDetailUse').textContent=chosenModel==='smhi'&&!PLACE.nordic?'SMHI är främst avsedd för Norden och omkringliggande områden. Där prognosen saknas visas ett streck; jämför då ECMWF, GFS och ICON.':info.use.replace(/Örebro/g,'den valda orten');
  $('sourceDetailNote').textContent=info.note;
  pane.hidden=false;
  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)pane.scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -1540,7 +1737,7 @@ function chooseModel(id){
 // Flygplatsobservationer (ESOE) är mätningar och aldrig prognosvärden.
 function parseMetarTime(report){
  const iso=report.observedAt||report.reportTime||report.time||report.observation_time;
- if(iso){const t=new Date(typeof iso==='string'&&/^\d{4}\/\d\d\//.test(iso)?iso.replace(' ','T').replaceAll('/','-')+'Z':iso);if(Number.isFinite(t.getTime()))return t}
+ if(iso){const t=new Date(typeof iso==='string'&&/^\d{4}\/\d\d\//.test(iso)?iso.replace(' ','T').split('/').join('-')+'Z':iso);if(Number.isFinite(t.getTime()))return t}
  const raw=report.rawText||report.raw||'';
  const m=(report.timestamp||raw.match(/\b(\d{2}\d{4}Z)\b/)?.[1]||'').match(/^(\d{2})(\d{2})(\d{2})Z$/);
  if(!m)return null;
@@ -1631,25 +1828,45 @@ async function updateAirport(){
   }catch(e){if(seq===airportSeq){renderAirport(null);console.warn('Aktuellt väder saknas',e.message)}}
   return;
  }
- $('heroText').textContent='Hämtar flygplatsobservation...';$('heroText').textContent='Hämtar flygplatsobservation...';
+ $('heroText').textContent='Hämtar flygplatsobservation...';
  const requests=[
   fetchJSON('https://metars.eu/api/metars/ESOE',11000).then(parseAirportMetar),
   fetchJSON('https://datamask.org/api/v1/metar/ESOE',11000).then(parseAirportMetar),
   fetchJSON('https://opendata-download-metobs.smhi.se/api/version/1.0/parameter/1/station/95130/period/latest-hour/data.json',11000).then(parseAirportSMHI)
  ];
- const all=await Promise.allSettled(requests);if(seq!==airportSeq)return;
- const good=all.filter(x=>x.status==='fulfilled').map(x=>x.value);
- const metar=good.filter(x=>x.source.startsWith('METAR')).sort((a,b)=>b.at-a.at)[0];
- const observed=metar||good.find(x=>x.source.startsWith('SMHI'))||null;
- renderAirport(observed);
- if(!observed)console.warn('Flygplatsobservation saknas',all.filter(x=>x.status==='rejected').map(x=>x.reason?.message));
+ // Show the first valid reading immediately, then prefer the most recent METAR.
+ const answers=[];
+ let current=null;
+ await Promise.all(requests.map(async (request,index)=>{
+  try{
+   const reading=await request;
+   if(seq!==airportSeq)return;
+   answers[index]=reading;
+   const best=answers.slice(0,2).filter(Boolean).sort((a,b)=>b.at-a.at)[0]||answers[2];
+   if(best!==current){current=best;renderAirport(best)}
+  }catch(error){
+   if(seq===airportSeq)console.warn('Observation saknas',error.message);
+  }
+ }));
+ if(seq===airportSeq&&!current)renderAirport(null);
 }
 function tickClock(){
  const now=new Date();
  $('localTime').textContent=fmtHour.format(now);
  updateThemeCycle(now);
  const dayKey=ymd(now);
- if(dayKey!==solarDateKey){solarDateKey=dayKey;updateSolarStats(now);updatePrecip72()}
+ if(dayKey!==solarDateKey){
+  const rolledOver=solarDateKey!==null;
+  solarDateKey=dayKey;
+  updateSolarStats(now);
+  updatePrecip72();
+  if(rolledOver){
+   clearForecastIndexes();
+   updateAirport();updateForecast();updateLongRange();
+   resetHistoryForPlace();
+   stopCloudMap();updateCloudVisibility();
+  }
+ }
 }
 // Kartan använder antingen verkliga satellitbilder eller, tydligt märkt, molntäcke från en modell.
 const SCANDINAVIA_BBOX={west:8.0,east:26.5,south:54.3,north:70.5};
@@ -1660,12 +1877,12 @@ function mapBboxForPlace(){const latR=4.15;const lonR=Math.min(9,Math.max(3.3,3.
 
 const SAT='https://view.eumetsat.int/geoserver/wms';
 const canvas=$('mapCanvas'),ctx=canvas.getContext('2d');
-let cloudFrames=[],cloudIndex=0,cloudTimer=null,cloudPlaying=true,cloudMode='sat',cloudData=null,cloudRetry=0,cloudRequestSeq=0;
+let cloudFrames=[],cloudIndex=0,cloudTimer=null,cloudPlaying=true,cloudMode='sat',cloudData=null,satelliteTimeout=null,cloudRequestSeq=0;
 const latitudeToY=lat=>(BBOX.north-lat)/(BBOX.north-BBOX.south)*canvas.height;
 const longitudeToX=lon=>(lon-BBOX.west)/(BBOX.east-BBOX.west)*canvas.width;
 // Förenklad lokal silhuett används bara som bakgrund; satellitbilderna är georefererade.
 const SWEDEN=[[12.94,55.34],[13.62,55.41],[14.13,55.52],[14.8,56],[16.12,56.12],[16.68,56.7],[16.58,57.33],[16.52,57.9],[16.71,58.65],[18.42,59.33],[18.55,59.7],[17.83,60.2],[17.40,61.05],[17.86,62.02],[18.48,63.1],[20.16,63.55],[21.42,64.82],[22.83,65.86],[23.74,65.85],[23.51,66.9],[23.81,67.43],[23.12,67.96],[21.74,68.39],[20.56,68.95],[19.9,68.6],[18.78,68.25],[17.95,67.82],[16.13,67.56],[15.4,66.57],[14.64,66.15],[14.38,65.33],[13.72,64.61],[12.23,63.59],[12.17,62.21],[12.23,61.41],[12.43,60.75],[12.15,59.87],[11.37,59.12],[11.13,58.79],[11.34,58.08],[11.61,57.7],[12.21,56.97],[12.55,56.48],[12.39,55.85]];
-function drawBackground(){ctx.clearRect(0,0,canvas.width,canvas.height);if(!PLACE.nordic){/* Visa geografisk NASA-karta under halvgenomskinligt molnfält. */return;}let g=ctx.createLinearGradient(0,0,0,canvas.height);g.addColorStop(0,'#a9d0dd');g.addColorStop(1,'#cae5ec');ctx.fillStyle=g;ctx.fillRect(0,0,canvas.width,canvas.height);
+function drawBackground(){if(!ctx)return;ctx.clearRect(0,0,canvas.width,canvas.height);if(!PLACE.nordic){/* Visa geografisk NASA-karta under halvgenomskinligt molnfält. */return;}let g=ctx.createLinearGradient(0,0,0,canvas.height);g.addColorStop(0,'#a9d0dd');g.addColorStop(1,'#cae5ec');ctx.fillStyle=g;ctx.fillRect(0,0,canvas.width,canvas.height);
  let land=[[8,54.3],[8,70.5],[11.4,70.5],[11,66],[11.9,63],[10.8,60],[9.9,58.5],[10.6,57],[10.7,54.3]];
  function polygon(points){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(longitudeToX(x),latitudeToY(y)):ctx.moveTo(longitudeToX(x),latitudeToY(y)));ctx.closePath()}
  polygon(land);ctx.fillStyle='#c5d9cc';ctx.fill();ctx.strokeStyle='#9bbba9';ctx.lineWidth=1.4;ctx.stroke();
@@ -1675,7 +1892,7 @@ function drawBackground(){ctx.clearRect(0,0,canvas.width,canvas.height);if(!PLAC
  // Sjöar ger en läsbar grundkarta när satellitbilder inte går att nå.
  ctx.fillStyle='#afd6de';for(let [lon,lat,r] of [[13.25,58.95,9],[14.35,58.38,6],[15.0,59.3,3],[13.95,61.65,4],[17.65,64.85,4]]){ctx.beginPath();ctx.ellipse(longitudeToX(lon),latitudeToY(lat),r,r*1.9,.3,0,Math.PI*2);ctx.fill()}
 }
-function drawSatBase(){ctx.clearRect(0,0,canvas.width,canvas.height)}
+function drawSatBase(){if(ctx)ctx.clearRect(0,0,canvas.width,canvas.height)}
 function posPin(){let p=$('pin');const inside=PLACE.lon>=BBOX.west&&PLACE.lon<=BBOX.east&&PLACE.lat>=BBOX.south&&PLACE.lat<=BBOX.north;p.hidden=!inside;if(!inside)return;p.querySelector('b').textContent=PLACE.name;p.style.left=(100*(PLACE.lon-BBOX.west)/(BBOX.east-BBOX.west))+'%';p.style.top=(100*(BBOX.north-PLACE.lat)/(BBOX.north-BBOX.south))+'%'}
 function labelFrame(){if(!cloudFrames.length)return;let f=cloudFrames[cloudIndex];let t=f.time;$('frameTime').textContent=fmtHour.format(t);$('mapDate').textContent=fmtLong.format(t)+' kl '+fmtHour.format(t);$('timeline').max=Math.max(0,cloudFrames.length-1);$('timeline').value=cloudIndex}
 function satelliteUrl(time,layer='mtg_fd:rgb_geocolour'){
@@ -1683,20 +1900,98 @@ function satelliteUrl(time,layer='mtg_fd:rgb_geocolour'){
 }
 function makeFallbackFrameTimes(){const current=Date.now()-90*60*1000;const step=10*60*1000;const end=Math.floor(current/step)*step;return Array.from({length:11},(_,i)=>new Date(end-(10-i)*30*60*1000))}
 function setMapLoading(loading,msg){$('mapLoading').style.display=loading?'grid':'none';if(msg)$('mapLoading').querySelector('span').textContent=msg}
-function setPlaying(play){cloudPlaying=play;$('playBtn').innerHTML=`<svg viewBox="0 0 24 24"><use href="#i-${play?'pause':'play'}"/></svg>`;$('playBtn').setAttribute('aria-label',play?'Pausa animation':'Spela animation');if(cloudTimer)clearInterval(cloudTimer);cloudTimer=null;if(play&&cloudFrames.length>1)cloudTimer=setInterval(()=>{cloudIndex=(cloudIndex+1)%cloudFrames.length;showCloudFrame()},1150)}
-const pauseOnHidden=()=>{if(document.hidden){if(cloudTimer)clearInterval(cloudTimer);cloudTimer=null}else if(cloudPlaying)setPlaying(true)};
-document.addEventListener('visibilitychange',pauseOnHidden);
+// Visibility controls resource use. It never changes the user's play/pause choice.
+let mapVisible=!('IntersectionObserver' in window);
+let mapPending=false;
+function syncCloudPlayback(){
+ clearInterval(cloudTimer);
+ cloudTimer=null;
+ if(document.hidden||!mapVisible||document.body.dataset.view!=='standard')return;
+ if(mapPending){
+  mapPending=false;
+  loadGeoBaseMap();
+  startSatellite();
+  return;
+ }
+ if(cloudPlaying && cloudFrames.length>1){
+  cloudTimer=setInterval(()=>{
+   cloudIndex=(cloudIndex+1)%cloudFrames.length;
+   showCloudFrame();
+  },1150);
+ }
+}
+function setPlaying(play){
+ cloudPlaying=play;
+ $('playBtn').innerHTML='<svg viewBox="0 0 24 24"><use href="#i-'+(play?'pause':'play')+'"/></svg>';
+ $('playBtn').setAttribute('aria-label',play?'Pausa animation':'Spela animation');
+ syncCloudPlayback();
+}
+if('IntersectionObserver' in window){
+ const mapObserver=new IntersectionObserver(entries=>{
+  mapVisible=entries[entries.length-1].isIntersecting;
+  syncCloudPlayback();
+ });
+ mapObserver.observe($('map'));
+}
+document.addEventListener('visibilitychange',syncCloudPlayback);
+window.addEventListener('pagehide',()=>{clearInterval(cloudTimer);cloudTimer=null});
+window.addEventListener('pageshow',syncCloudPlayback);
 $('playBtn').addEventListener('click',()=>setPlaying(!cloudPlaying));
 $('timeline').addEventListener('input',e=>{cloudIndex=+e.target.value;showCloudFrame();setPlaying(false)});
-function makeSatelliteFrame(i){let f=cloudFrames[i];if(!f)return;let img=new Image();img.decoding='async';img.referrerPolicy='no-referrer';img.onload=()=>{if(cloudMode!=='sat')return;f.ready=true;f.img=img;if(cloudIndex===i)showCloudFrame();setMapLoading(false)};img.onerror=()=>{f.failed=true;if(cloudMode!=='sat')return;if(cloudFrames.every(x=>x.failed)){switchToModel()}else if(cloudIndex===i){let candidate=cloudFrames.findIndex(x=>x.ready);if(candidate>=0){cloudIndex=candidate;showCloudFrame()}else if(i===cloudFrames.length-1){setMapLoading(true,'Försöker med äldre satellitbilder...')}}};img.src=satelliteUrl(f.time);f.loadImage=img}
-async function startSatellite(){if(!canShowMap())return;if(!geoSatCoverage()){cloudRequestSeq++;await switchToModel();return;}cloudRequestSeq++;cloudMode='sat';$('mapInfo').innerHTML='<strong>GeoColour © EUMETSAT / NASA.</strong> Satellitbilder senaste timmarna; bildserien kan vara fördröjd. Om bilder inte finns visas separat märkta modellfält.';$('mapSource').textContent='Satellit';$('mapMode').textContent='EUMETSAT';$('cloudSub').textContent='Satellitbilder · senaste timmarna';drawSatBase();setMapLoading(true);
- cloudFrames=(PLACE.nordic?makeFallbackFrameTimes():makeFallbackFrameTimes().filter((_,i)=>i%2===0)).map(time=>({time,ready:false,failed:false}));cloudIndex=cloudFrames.length-1;labelFrame();cloudFrames.forEach((_,i)=>makeSatelliteFrame(i));setPlaying(true);
- // Tjänsten är frivillig och kan sakna CORS: <img> fungerar även om fetch inte gör det.
- // En tidsgräns säkerställer att kartan inte fastnar permanent i ett laddningsläge.
- setTimeout(()=>{if(cloudMode==='sat'&&!cloudFrames.some(x=>x.ready))switchToModel()},13000);
+function releaseSatelliteImages(){
+ clearTimeout(satelliteTimeout);
+ for(const frame of cloudFrames){
+  if(!frame.img)continue;
+  frame.img.onload=frame.img.onerror=null;
+  if(!frame.ready)frame.img.removeAttribute('src');
+ }
 }
-async function switchToModel(){if(!canShowMap()||cloudMode==='model'||cloudMode==='model-loading')return;const mapSeq=cloudRequestSeq;cloudMode='model-loading';setMapLoading(true,'Hämtar modellberäknad molnighet...');$('satImg').classList.remove('ready');$('satImg').removeAttribute('src');$('mapSource').textContent='Modell';$('mapMode').textContent='Molntäcke';$('cloudSub').textContent='Modellberäknad molnighet · senaste timmarna';$('mapInfo').innerHTML='<strong>Molnmodell:</strong> Open-Meteo (historiska molnighetsfält), interpolerade. <strong>Inte satellitfotografi.</strong> Bakgrund: NASA GIBS där den kan hämtas.';drawBackground();
- try{const latest=await getModelCloud();if(mapSeq!==cloudRequestSeq||!canShowMap())return;cloudData=latest;cloudMode='model';cloudFrames=cloudData.times.map((time,i)=>({time,i,ready:true}));cloudIndex=cloudFrames.length-1;showCloudFrame();setMapLoading(false);setPlaying(true)}catch(e){if(mapSeq!==cloudRequestSeq||!canShowMap())return;console.warn('Molnkarta saknas',e);cloudMode='unavailable';cloudFrames=[];setPlaying(false);drawBackground();$('mapDate').textContent='Inga molndata';$('mapMode').textContent='Grundkarta';setMapLoading(true,'Molndata kan inte hämtas. Prognoserna fungerar ändå.');$('mapInfo').textContent='Molnkartans data kan inte hämtas. Försök att uppdatera senare.'}
+function loadSatelliteImages(seq){
+ // Prioritize recent images without occupying every connection.
+ let next=cloudFrames.length-1;
+ function loadOne(){
+  if(seq!==cloudRequestSeq || cloudMode!=='sat' || next<0)return;
+  const i=next--;
+  const frame=cloudFrames[i];
+  const image=frame.img=new Image();
+  image.decoding='async';
+  image.referrerPolicy='no-referrer';
+  image.onload=()=>{
+   if(seq!==cloudRequestSeq || cloudMode!=='sat')return;
+   frame.ready=true;
+   clearTimeout(satelliteTimeout);
+   if(cloudIndex===i || !cloudFrames[cloudIndex]?.ready){
+    cloudIndex=i;
+    showCloudFrame();
+   }
+   loadOne();
+  };
+  image.onerror=()=>{
+   if(seq!==cloudRequestSeq || cloudMode!=='sat')return;
+   frame.failed=true;
+   if(cloudFrames.every(f=>f.failed)){switchToModel();return}
+   if(!cloudFrames.some(f=>f.ready))setMapLoading(true,'Försöker med äldre satellitbilder...');
+   loadOne();
+  };
+  image.src=satelliteUrl(frame.time);
+ }
+ satelliteTimeout=setTimeout(()=>{
+  if(seq===cloudRequestSeq && cloudMode==='sat' && !cloudFrames.some(f=>f.ready))switchToModel();
+ },13000);
+ for(let i=0;i<3;i++)loadOne();
+}
+async function startSatellite(){if(!canShowMap())return;if(!geoSatCoverage()){cloudRequestSeq++;await switchToModel();return;}cloudRequestSeq++;cloudMode='sat';$('mapInfo').innerHTML='<strong>GeoColour © EUMETSAT / NASA.</strong> Satellitbilder senaste timmarna; bildserien kan vara fördröjd. Om bilder inte finns visas separat märkta modellfält.';$('mapSource').textContent='Satellit';$('mapMode').textContent='EUMETSAT';$('cloudSub').textContent='Satellitbilder · senaste timmarna';drawSatBase();setMapLoading(true);
+ cloudFrames=(PLACE.nordic?makeFallbackFrameTimes():makeFallbackFrameTimes().filter((_,i)=>i%2===0)).map(time=>({time,ready:false,failed:false}));cloudIndex=cloudFrames.length-1;labelFrame();
+ loadSatelliteImages(cloudRequestSeq);
+ setPlaying(true);
+}
+async function switchToModel(){if(!canShowMap()||cloudMode==='model'||cloudMode==='model-loading')return;const mapSeq=cloudRequestSeq;
+ releaseSatelliteImages();
+ clearInterval(cloudTimer);
+ cloudTimer=null;
+ cloudFrames=[];
+ cloudMode='model-loading';setMapLoading(true,'Hämtar modellberäknad molnighet...');$('satImg').classList.remove('ready');$('satImg').removeAttribute('src');$('mapSource').textContent='Modell';$('mapMode').textContent='Molntäcke';$('cloudSub').textContent='Modellberäknad molnighet · senaste timmarna';$('mapInfo').innerHTML='<strong>Molnmodell:</strong> Open-Meteo (historiska molnighetsfält), interpolerade. <strong>Inte satellitfotografi.</strong> Bakgrund: NASA GIBS där den kan hämtas.';drawBackground();
+ try{if(!ctx)throw Error('Grafik saknas');const latest=await getModelCloud();if(mapSeq!==cloudRequestSeq||!canShowMap())return;cloudData=latest;cloudMode='model';cloudFrames=cloudData.times.map((time,i)=>({time,i,ready:true}));cloudIndex=cloudFrames.length-1;showCloudFrame();setMapLoading(false);setPlaying(true)}catch(e){if(mapSeq!==cloudRequestSeq||!canShowMap())return;console.warn('Molnkarta saknas',e);cloudMode='unavailable';cloudFrames=[];setPlaying(false);drawBackground();$('mapDate').textContent='Inga molndata';$('mapMode').textContent='Grundkarta';setMapLoading(true,'Molndata kan inte hämtas. Prognoserna fungerar ändå.');$('mapInfo').textContent='Molnkartans data kan inte hämtas. Försök att uppdatera senare.'}
 }
 async function getModelCloud(){const locations=[];
  // Geografiskt lokalt rutnät. Visar historiska modellvärden, inte satellitobservationer.
@@ -1707,16 +2002,29 @@ async function getModelCloud(){const locations=[];
  ix=ix.slice(-7);if(ix.length<2)throw Error('Saknar historiska timmar');
  return {places:locations,times:ix.map(x=>x.t),fields:ix.map(x=>arrays.map(y=>num(y.hourly?.cloud_cover?.[x.i])??0))};
 }
-function drawCloudModel(index){drawBackground();let values=cloudData.fields[index],locs=cloudData.places;
+function makeCloudLayer(index){
+ const values=cloudData.fields[index],locs=cloudData.places;
  // Beräkna interpolerad molnighet i grova pixlar och mjuka upp den. Visar mängd moln, inte nederbörd.
- let w=160,h=198,off=document.createElement('canvas');off.width=w;off.height=h;let cx=off.getContext('2d'),pixels=cx.createImageData(w,h),arr=pixels.data;
+ let w=160,h=198,off=document.createElement('canvas');off.width=w;off.height=h;const cx=off.getContext('2d');
+ if(!cx)return null;
+ const pixels=cx.createImageData(w,h),arr=pixels.data;
  let pts=locs.map((p,i)=>({x:(p.lon-BBOX.west)/(BBOX.east-BBOX.west)*w,y:(BBOX.north-p.lat)/(BBOX.north-BBOX.south)*h,v:values[i]}));
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
   let total=0,weight=0;
   for(const p of pts){let dx=x-p.x,dy=(y-p.y)*.76;let d2=dx*dx+dy*dy+27;let k=1/(d2*d2);total+=p.v*k;weight+=k}
   let v=total/weight;let o=(y*w+x)*4;arr[o]=245;arr[o+1]=250;arr[o+2]=251;arr[o+3]=Math.round(clamp((v-6)*2.08,0,188));
  }
- cx.putImageData(pixels,0,0);ctx.save();ctx.globalCompositeOperation='screen';ctx.filter='blur(6px)';ctx.drawImage(off,0,0,canvas.width,canvas.height);ctx.restore();
+ cx.putImageData(pixels,0,0);
+ return off;
+}
+function drawCloudModel(index){
+ if(!ctx)return;
+ const frame=cloudFrames[index];
+ if(!frame.layer)frame.layer=makeCloudLayer(index);
+ const off=frame.layer;
+ if(!off)return;
+ drawBackground();
+ ctx.save();ctx.globalCompositeOperation='screen';ctx.filter='blur(6px)';ctx.drawImage(off,0,0,canvas.width,canvas.height);ctx.restore();
  // Swedenkonturen återges ovanpå molnen enbart i nordisk kartvy.
  if(!PLACE.nordic)return;
  ctx.beginPath();SWEDEN.forEach(([lon,lat],i)=>i?ctx.lineTo(longitudeToX(lon),latitudeToY(lat)):ctx.moveTo(longitudeToX(lon),latitudeToY(lat)));ctx.closePath();ctx.strokeStyle='#5b9ca6aa';ctx.lineWidth=1.8;ctx.stroke();
@@ -1751,7 +2059,10 @@ function createCitySelector(){
  });
 }
 function stopCloudMap(){
- ++cloudRequestSeq;cloudMode='off';cloudFrames=[];cloudData=null;
+ ++cloudRequestSeq;
+ mapPending=false;
+ releaseSatelliteImages();
+ cloudMode='off';cloudFrames=[];cloudData=null;
  setPlaying(false);
  const img=$('satImg');img.classList.remove('ready');img.removeAttribute('src');
 }
@@ -1769,10 +2080,33 @@ function updateCloudVisibility(){
  $('cloudTitle').textContent='Moln över '+PLACE.name;
  document.querySelectorAll('.mapLabel').forEach(n=>n.hidden=true);
  $('mapCanvas').setAttribute('aria-label','Molnkarta över '+PLACE.name);
- loadGeoBaseMap();posPin();startSatellite()}
+ posPin();
+ $('baseMap').removeAttribute('src');
+ $('baseMap').classList.remove('ready');
+ $('mapDate').textContent='—';
+ $('frameTime').textContent='--:--';
+ drawSatBase();
+ setMapLoading(true,'Hämtar molnbilder...');
+ mapPending=true;
+ syncCloudPlayback();
+ }
 
 }
+let forecastPending=true;
+function usesMainForecast(){
+ const view=document.body.dataset.view;
+ return view==='standard'||view==='netscape';
+}
+function startVisibleForecast(){
+ if(!usesMainForecast() || !forecastPending)return;
+ forecastPending=false;
+ updateAirport();
+ updateForecast();
+ updateLongRange();
+ tickClock();
+}
 function setActivePlace(place){
+ cancelWeatherRequests();
  PLACE=place;setTimeZone(place.tz);
  document.body.dataset.swedishPlace=String(place.group==='se'||place.area==='Sverige');
  const showSwedishTeletext=(place.group==='se'||place.area==='Sverige');
@@ -1794,13 +2128,34 @@ function setActivePlace(place){
  // Invalidera föregående orts asynkrona API-svar innan nästa rendering.
  ++airportSeq;++refreshToken;++longToken;
  datasets={};longDatasets={};
- tickClock();stopCloudMap();updateCloudVisibility();
- updateForecast();updateLongRange();updateAirport();
+ forecastPending=true;
+ stopCloudMap();
+ startVisibleForecast();
+ updateCloudVisibility();
 }
-function start(){initModelButtons();createCitySelector();tickClock();setInterval(tickClock,30000);setActivePlace(PLACES[0])}
-$('refresh').addEventListener('click',()=>{document.querySelectorAll('.cardAlert').forEach(x=>x.remove());updateForecast();updateLongRange();updateAirport();updateSolarStats();updatePrecip72();if(canShowMap()){stopCloudMap();startSatellite()}});
+function start(){
+ initModelButtons();
+ createCitySelector();
+ setActivePlace(PLACES[0]);
+ setInterval(()=>{if(!document.hidden && usesMainForecast())tickClock()},30000);
+}
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden && usesMainForecast())tickClock();
+});
+$('refresh').addEventListener('click',()=>{
+ document.querySelectorAll('.cardAlert').forEach(x=>x.remove());
+ if(!usesMainForecast())return;
+ cancelWeatherRequests();
+ clearForecastIndexes();
+ updateAirport();
+ updateForecast();
+ updateLongRange();
+ updateSolarStats();
+ updatePrecip72();
+ stopCloudMap();
+ updateCloudVisibility();
+});
 
-// Enfilsversion: ingen manifestfil, service worker eller extern appikon behövs.
 const installBtn=$('showInstallGuide');
 installBtn.addEventListener('click',()=>{const guide=$('installGuide');guide.hidden=!guide.hidden;installBtn.setAttribute('aria-expanded',String(!guide.hidden));$('installFoldAction').textContent=guide.hidden?'Visa guide ↓':'Dölj guide ↑';});
 
@@ -1819,7 +2174,8 @@ const OREBRO_CAMERAS=[
  {id:'betal-s',title:'Ånnaboda Betalspåret',direction:'Söder',kind:'annaboda',url:'https://annaboda.s3.eu-north-1.amazonaws.com/last_image_2.jpg'}
 ];
 const CAMERA_BY_ID=Object.fromEntries(OREBRO_CAMERAS.map(c=>[c.id,c]));
-const cameraSeen=new Set();
+const cameraSeen=new Map();
+const nearbyCameras=new Set();
 let cameraObserver=null,cameraInterval=null,activeCameraId=null;
 const cameraCurrentTime=()=>new Intl.DateTimeFormat('sv-SE',{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date());
 function cameraSrc(cam,full=false){
@@ -1845,7 +2201,7 @@ function attachCameraImage(cam,img,full=false){
 }
 function cameraMarkup(cam){
  const yt=cam.kind==='youtube';
- const name=cam.title.replaceAll('&','&amp;').replaceAll('<','&lt;');
+ const name=cam.title.replace(/&/g,'&amp;').replace(/</g,'&lt;');
  const dir=yt?'🌍 '+cam.direction:'📷 '+cam.direction;
  return '<article class="cameraCard'+(yt?' yt':'')+'" id="cam-'+cam.id+'">'
   +'<button type="button" class="cameraOpen" data-camera="'+cam.id+'" aria-label="Visa '+name+' i stor storlek">'
@@ -1859,7 +2215,8 @@ function refreshCameras(force=false){
  if(PLACE.id!=='se-orebro'||document.hidden&&!force)return;
  OREBRO_CAMERAS.forEach(c=>{
    if(c.kind==='youtube'&&!force)return;
-   if(!cameraSeen.has(c.id)&&!force)return;
+   if(!force && (!nearbyCameras.has(c.id) || Date.now()-cameraSeen.get(c.id)<165000))return;
+   cameraSeen.set(c.id,Date.now());
    const img=document.querySelector('[data-cam-img="'+c.id+'"]');
    if(img)attachCameraImage(c,img,false);
  });
@@ -1925,14 +2282,20 @@ function initCameras(){
  $('cameraModal').addEventListener('click',e=>{if(e.target===$('cameraModal'))closeCamera()});
  if('IntersectionObserver' in window){
   cameraObserver=new IntersectionObserver(entries=>entries.forEach(e=>{
-   if(!e.isIntersecting||PLACE.id!=='se-orebro')return;
    const id=e.target.id.replace('cam-','');
-   if(cameraSeen.has(id))return;
-   cameraSeen.add(id);attachCameraImage(CAMERA_BY_ID[id],e.target.querySelector('img'));
+   if(!e.isIntersecting || PLACE.id!=='se-orebro'){
+    nearbyCameras.delete(id);
+    return;
+   }
+   nearbyCameras.add(id);
+   const camera=CAMERA_BY_ID[id];
+   if(cameraSeen.has(id) && (camera.kind==='youtube' || Date.now()-cameraSeen.get(id)<180000))return;
+   cameraSeen.set(id,Date.now());
+   attachCameraImage(camera,e.target.querySelector('img'));
   }),{rootMargin:'220px',threshold:.01});
   document.querySelectorAll('.cameraCard').forEach(e=>cameraObserver.observe(e));
  }else{
-  OREBRO_CAMERAS.forEach(c=>{cameraSeen.add(c.id);attachCameraImage(c,document.querySelector('[data-cam-img="'+c.id+'"]'))});
+  OREBRO_CAMERAS.forEach(c=>{nearbyCameras.add(c.id);cameraSeen.set(c.id,Date.now());attachCameraImage(c,document.querySelector('[data-cam-img="'+c.id+'"]'))});
  }
  cameraInterval=setInterval(()=>refreshCameras(false),180000);
 }
@@ -1963,11 +2326,16 @@ function setViewMode(value){
  const mode=['standard','netscape','influencer','gta6'].includes(value)?value:'standard';
  document.body.dataset.view=mode;
  const legacy=document.getElementById('netscapeLegacy');if(legacy)legacy.hidden=(document.body.dataset.view!=='netscape');
- if(typeof window.renderNetscape==='function')window.renderNetscape();
+
  $('viewMode').value=mode;
  try{localStorage.setItem('vader-display-mode',mode);}catch{}
 }
-$('viewMode').addEventListener('change',e=>setViewMode(e.target.value));
+$('viewMode').addEventListener('change',e=>{
+ setViewMode(e.target.value);
+ startVisibleForecast();
+ if(usesMainForecast())tickClock();
+ syncCloudPlayback();
+});
 setViewMode(getStoredView());
 initCameras();
 
@@ -2433,7 +2801,21 @@ $('telePrevious').addEventListener('click',()=>loadTeletext(Math.max(100,(telePa
 $('teleNext').addEventListener('click',()=>loadTeletext(Math.min(899,(telePageNum($('teletextNumber').value)||100)+1)));
 document.querySelectorAll('[data-telepage]').forEach(b=>b.addEventListener('click',()=>loadTeletext(b.dataset.telepage)));
 teleScreenMessage('SVT TEXT 100\n\nHämtar aktuella sidor…',100);
-loadTeletext(100);
+function ensureTeletext(){
+ if(!teleRequest && !$('teletextSection').hidden)loadTeletext(100);
+}
+if('IntersectionObserver' in window){
+ const teleObserver=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting)){
+   ensureTeletext();
+   if(teleRequest)teleObserver.disconnect();
+  }
+ },{rootMargin:'500px'});
+ teleObserver.observe($('teletextSection'));
+}else{
+ ensureTeletext();
+ $('citySelect').addEventListener('change',()=>setTimeout(ensureTeletext,0));
+}
 
 start();
 </script>
@@ -2500,7 +2882,8 @@ async function histFetch(info,model,place){
  return fetchJSON('https://archive-api.open-meteo.com/v1/archive?'+p.toString(),20000);
 }
 function histFillYear(i,model,j,info){
- (historyByYear[info.year]??={})[model.id]=j;
+ if(!historyByYear[info.year])historyByYear[info.year]={};
+ historyByYear[info.year][model.id]=j;
  for(let n=0;n<6;n++){
   const el=$(`historical-${i}-${model.id}-${n}`);
   if(el)el.innerHTML=histTableCell(histSlot(j,info.date,n*4));
@@ -2512,7 +2895,6 @@ function histFillYear(i,model,j,info){
    $('historyTotals-'+i).dataset.ready='yes';
   }
  }
- renderHistoryComparison();
 }
 async function updateHistory(force=false){
  const place=PLACE,info=localHistoricalDates();const cacheKey=place.id+':'+info[0].date;
@@ -2536,7 +2918,7 @@ async function updateHistory(force=false){
   }
  }
  await Promise.all([worker(),worker(),worker()]);
- if(token===historyGeneration){renderHistoryComparison();if(document.body.dataset.view==='netscape')window.renderNetscape?.();}
+
 }
 
 // Kompakt jämförelse av samma lokala kalenderdatum, med ett historiskt
@@ -2578,7 +2960,7 @@ function histMatch(a,b){
  if(a.kind&&b.kind)parts.push([a.kind===b.kind?100:Math.max(0,50-(['rain','snow','sleet','thunder'].includes(a.kind)!==['rain','snow','sleet','thunder'].includes(b.kind)?25:0)),.10]);
  return Math.round(parts.reduce((n,p)=>n+p[0]*p[1],0)/parts.reduce((n,p)=>n+p[1],0));
 }
-function renderHistoryComparison(){
+function renderHistoryComparison(opening=false){
  const info=localHistoricalDates();if(!$('historyPreview'))return;
  const refs=info.map(x=>historicalReferenceYear(x.year,x.date)).filter(Boolean);
  const fSlots=historyForecastSlots();
@@ -2599,6 +2981,7 @@ function renderHistoryComparison(){
  const icon=v=>v?.kind?ico(v.kind):'';
  const note=complete?'':refs.length?' · '+refs.length+'/3 år har data':' · inväntar 3 år';
  $('historyPreview').innerHTML=`<span class="histChip">${icon(historical)} <span>Treårssnitt <b>${temp(historical)}</b></span></span><span class="histSep">·</span><span class="histChip">Prognos i dag <b>${temp(forecast)}</b></span><span class="histSep">·</span><span class="histChip">Regn <b>${rain(historical)} / ${rain(forecast)}</b></span><span class="histSep">·</span><span class="histSimilarity">Likhet ${score===null?'—':score+' %'}</span><small>${note}</small>`;
+ if(!opening && $('historyExpanded').hidden)return;
  const h=$('historyCompare');if(!h)return;
  const rows=Array.from({length:6},(_,i)=>{
   const hist=complete?meanHist[i]:null,f=fSlots[i];
@@ -2610,6 +2993,7 @@ function renderHistoryComparison(){
 function resetHistoryForPlace(){
  ++historyGeneration;historyLoadedFor='';historyByYear={};historyLayout();
  if(historyObserver)historyObserver.disconnect();
+ if(document.body.dataset.view==='netscape'){updateHistory();return}
  const container=$('historySection');
  if('IntersectionObserver' in window){
   historyObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){historyObserver.disconnect();updateHistory()}},{rootMargin:'800px'});
@@ -2621,7 +3005,11 @@ function resetHistoryForPlace(){
  for(const [buttonId,bodyId] of [['historyToggle','historyExpanded'],['longToggle','longExpanded'],['teletextToggle','teletextExpanded']]){
   const button=$(buttonId),body=$(bodyId);if(!button||!body)continue;
   button.addEventListener('click',()=>{
-   const show=body.hidden;body.hidden=!show;button.setAttribute('aria-expanded',String(show));const icon=button.querySelector('.foldChevron');if(icon)icon.textContent=show?'−':'+';
+   const show=body.hidden;
+   if(show && bodyId==='longExpanded')renderLongTable();
+   if(show && bodyId==='historyExpanded')renderHistoryComparison(true);
+   if(show && bodyId==='teletextExpanded')ensureTeletext();
+   body.hidden=!show;button.setAttribute('aria-expanded',String(show));const icon=button.querySelector('.foldChevron');if(icon)icon.textContent=show?'−':'+';
   });
  }
 })();
@@ -2636,7 +3024,7 @@ renderAirport=function(obs){
 };
 const originalSetActivePlace=setActivePlace;
 setActivePlace=function(place){originalSetActivePlace(place);resetHistoryForPlace()};
-$('refresh').addEventListener('click',()=>updateHistory(true));
+$('refresh').addEventListener('click',()=>{if(usesMainForecast())updateHistory(true)});
 resetHistoryForPlace();
 
 // Förstorad molnkarta. Själva levande kartan flyttas, inte kopieras, för att animationen ska fortsätta.
@@ -2645,8 +3033,10 @@ resetHistoryForPlace();
  if(!map||!dialog||!slot)return;
  const originalParent=map.parentElement, next=map.nextSibling;
  map.setAttribute('role','button');map.setAttribute('tabindex','0');map.title='Visa större molnkarta';
- function open(){if(dialog.open)return;$('cloudDialogTitle').textContent=$('cloudTitle').textContent;slot.appendChild(map);map.classList.add('inLargeMap');if(dialog.showModal)dialog.showModal();else dialog.setAttribute('open','');}
- function close(){if(dialog.close)dialog.close();else dialog.removeAttribute('open');originalParent.insertBefore(map,next);map.classList.remove('inLargeMap');}
+ function open(){if(dialog.hasAttribute('open'))return;$('cloudDialogTitle').textContent=$('cloudTitle').textContent;slot.appendChild(map);map.classList.add('inLargeMap');if(dialog.showModal)dialog.showModal();
+  else{dialog.classList.add('fallback');dialog.setAttribute('open','')}}
+ function close(){if(typeof dialog.close==='function'&&!dialog.classList.contains('fallback'))dialog.close();
+  else{dialog.removeAttribute('open');dialog.classList.remove('fallback')}originalParent.insertBefore(map,next);map.classList.remove('inLargeMap');}
  map.addEventListener('click',()=>{if(!dialog.open)open()});
  map.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!dialog.open){e.preventDefault();open()}});
  $('cloudDialogClose').addEventListener('click',close);
@@ -2799,14 +3189,20 @@ resetHistoryForPlace();
  function metric(label,value,note){return '<div class="snowMetric"><small>'+esc(label)+'</small><b>'+esc(value)+'</b><small>'+esc(note)+'</small></div>'}
  function showCards(html,note){report.innerHTML=html+'<div class="snowFoot">'+note+'</div>'}
  function distance(a,b,c,d){const r=Math.PI/180,x=(c-a)*r,y=(d-b)*r;return 6371*2*Math.asin(Math.sqrt(Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2))}
- function series(json){return (json.value||[]).map(o=>({date:new Date(Number(o.date)),value:Number(o.value)})).filter(o=>Number.isFinite(o.date.getTime())&&Number.isFinite(o.value)&&o.value>=0).sort((a,b)=>a.date-b.date)}
+ function series(json,parameter){
+  return (json.value||[]).map(o=>({date:new Date(Number(o.date)),value:num(o.value)}))
+   .filter(o=>Number.isFinite(+o.date)&&o.value!==null&&(parameter!==8||o.value>=0))
+   .sort((a,b)=>a.date-b.date);
+ }
  async function stationRecords(parameter,maxKm){
+  const session=weatherSession.signal;
   const list=await fetchJSON('https://opendata-download-metobs.smhi.se/api/version/1.0/parameter/'+parameter+'.json',12000);
   const stations=(list.station||[]).filter(s=>s.active!==false&&Number.isFinite(Number(s.latitude))&&Number.isFinite(Number(s.longitude)))
    .map(s=>({...s,distance:distance(PLACE.lat,PLACE.lon,Number(s.latitude),Number(s.longitude))})).filter(s=>s.distance<=maxKm).sort((a,b)=>a.distance-b.distance);
   for(const st of stations.slice(0,5)){
+   if(session.aborted)return null;
    try{const json=await fetchJSON('https://opendata-download-metobs.smhi.se/api/version/1.0/parameter/'+parameter+'/station/'+st.id+'/period/latest-months/data.json',12000);
-    const rows=series(json);if(rows.length)return {station:st,rows};
+    const rows=series(json,parameter);if(rows.length)return {station:st,rows};
    }catch{}
   }
   return null;
@@ -2831,7 +3227,7 @@ resetHistoryForPlace();
   const latestSnow=sc?.rows?.slice().reverse().find(x=>now-x.date.getTime()<5*86400000);
   const lastPlus=tc?.rows?.slice().reverse().find(x=>x.value>0);
   const idx=lastPlus?sc?.rows?.findIndex(x=>x.date>=lastPlus.date):-1;
-  const before=idx>=0?sc?.rows?.slice(0,idx+1).findLast(x=>x.date<=lastPlus.date):null;
+  const before=idx>=0?sc?.rows?.slice(0,idx+1).reverse().find(x=>x.date<=lastPlus.date):null;
   const delta=latestSnow&&before?Math.round((latestSnow.value-before.value)*100):null;
   const observedCount=tc?tc.rows.filter(x=>now-x.date.getTime()<30*86400000&&Math.abs(x.value)<=.5).length:0;
   const snowCard=metric('Uppmätt snödjup',latestSnow?(latestSnow.value*100).toFixed(0)+' cm':'—',sc?sc.station.name+' · '+Math.round(sc.station.distance)+' km · '+(latestSnow?latestSnow.date.toLocaleDateString('sv-SE'):'ingen färsk mätning'):'Ingen mätstation inom 60 km');
@@ -2846,7 +3242,9 @@ resetHistoryForPlace();
   const h=data.hourly||{},ts=h.time||[];
   let records=ts.map((s,i)=>({ms:Date.parse(String(s).replace(/Z?$/,'Z')),t:num(h.temperature_2m?.[i]),snow:num(h.snowfall?.[i]),depth:num(h.snow_depth?.[i])})).filter(x=>Number.isFinite(x.ms)&&x.ms<=Date.now());
   if(!records.length)return null;
-  const lastWarmIndex=records.findLastIndex(x=>x.t!==null&&x.t>0),since=records.slice(lastWarmIndex+1);
+  let lastWarmIndex=records.length-1;
+  while(lastWarmIndex>=0 && !(records[lastWarmIndex].t>0))lastWarmIndex--;
+  const since=records.slice(lastWarmIndex+1);
   const snow=since.every(x=>x.snow!==null)?since.reduce((acc,x)=>acc+x.snow,0):null;
   const depth=records.slice().reverse().find(x=>x.depth!==null)?.depth;
   const zero=records.filter(x=>x.t!==null&&Math.abs(x.t)<=.5).length;
@@ -2869,27 +3267,46 @@ resetHistoryForPlace();
  }
  function open(show){pane.hidden=!show;toggle.setAttribute('aria-expanded',String(show));if(show)load();else requested++}
  toggle.addEventListener('click',()=>open(pane.hidden));document.getElementById('snowClose').addEventListener('click',()=>open(false));
- const selector=document.getElementById('citySelect');selector.addEventListener('change',()=>{requested++;if(!pane.hidden)load()});
+ function reloadSnow(){requested++;if(!pane.hidden && usesMainForecast())load()}
+ document.getElementById('citySelect').addEventListener('change',reloadSnow);
+ document.getElementById('refresh').addEventListener('click',reloadSnow);
+ document.getElementById('viewMode').addEventListener('change',reloadSnow);
 })();
 </script>
 <script>
 /* Väder 2.7: timezone GMT/DST, and a text-first legacy view. */
 (function(){
+ let zoneFormatter, zoneName, zoneYear, annualOffsets;
  function zoneOffsetMinutes(date,tz){
   try{
-   const name=new Intl.DateTimeFormat('en-US',{timeZone:tz,timeZoneName:'shortOffset'})
+   if(zoneName!==tz || !zoneFormatter){
+    zoneFormatter=new Intl.DateTimeFormat('en-US',{timeZone:tz,timeZoneName:'shortOffset'});
+    zoneName=tz;
+   }
+   const name=zoneFormatter
     .formatToParts(date).find(x=>x.type==='timeZoneName')?.value||'GMT';
    if(name==='GMT'||name==='UTC')return 0;
    const m=name.match(/(?:GMT|UTC)([+-])(\d{1,2})(?::(\d{2}))?/);
    return m?(m[1]==='-'?-1:1)*(Number(m[2])*60+Number(m[3]||0)):null;
-  }catch{return null;}
+  }catch{
+   const [y,m,d]=ymd(date).split('-').map(Number);
+   const parts=fmtHour.formatToParts(date);
+   const hour=Number(parts.find(p=>p.type==='hour').value)%24;
+   const minute=Number(parts.find(p=>p.type==='minute').value);
+   return Date.UTC(y,m-1,d,hour,minute)/60000-Math.floor(+date/60000);
+  }
  }
  function fmtOffset(v){if(v===null)return 'GMT —';if(v===0)return 'GMT±0';
   return 'GMT'+(v<0?'−':'+')+String(Math.floor(Math.abs(v)/60)).padStart(2,'0')+':'+String(Math.abs(v)%60).padStart(2,'0');}
  function updateLocalZone(){
   const el=document.getElementById('localZoneInfo');if(!el)return;
   const now=new Date(),thisOffset=zoneOffsetMinutes(now,TZ),year=Number(ymd(now).slice(0,4));
-  const all=Array.from({length:12},(_,m)=>zoneOffsetMinutes(new Date(Date.UTC(year,m,15,12)),TZ)).filter(x=>x!==null);
+  const key=TZ+':'+year;
+  if(zoneYear!==key){
+   zoneYear=key;
+   annualOffsets=Array.from({length:12},(_,m)=>zoneOffsetMinutes(new Date(Date.UTC(year,m,15,12)),TZ)).filter(x=>x!==null);
+  }
+  const all=annualOffsets;
   const min=Math.min(...all),max=Math.max(...all);
   const label=all.length<12?'Tidsstatus okänd':min===max?'Ingen sommar-/vintertidsväxling':thisOffset===max?'Sommartid':'Vintertid';
   el.textContent=fmtOffset(thisOffset)+' · '+label;
@@ -2903,20 +3320,24 @@ resetHistoryForPlace();
   if(!slot||slot.temp===null)return '—';
   return (slot.temp>0?'+':'')+slot.temp.toFixed(1).replace('.',',')+'°C, '+(kindText[slot.kind]||'vädertyp saknas')+(slot.rain===null?'':', '+slot.rain.toFixed(1).replace('.',',')+' mm');
  }
- window.renderNetscape=function(){
-  const container=document.getElementById('netscapeLegacy');if(!container||container.hidden)return;
-  document.getElementById('legacyPlace').textContent=PLACE.name;
   function retroWeather(text) {
    const symbols = [[/åsk/i,'⛈️'], [/snöbland/i,'🌨️'], [/snö/i,'❄️'], [/regn|skur/i,'🌧️'],
      [/växlande|halvklart|lätt moln/i,'🌤️'], [/moln|mulet/i,'☁️'], [/dimma|disigt/i,'🌫️'], [/klart|sol/i,'☀️']];
    const match = symbols.find(([pattern]) => pattern.test(text));
    return match ? '<span class="legacyWeatherEmoji" aria-hidden="true">'+match[1]+'</span> '+esc(text) : esc(text);
   }
+ function renderLegacyNow(){
+  const container=document.getElementById('netscapeLegacy');if(!container||container.hidden)return;
+  document.getElementById('legacyPlace').textContent=PLACE.name;
   const current=(document.getElementById('heroTemp')?.textContent||'—');
   const nowLine=document.getElementById('legacyNow');
   nowLine.textContent='Lokal tid: '+(document.getElementById('localTime')?.textContent||'—')+' ('+(document.getElementById('localZoneInfo')?.textContent||'')+')\n · Temperatur: '+current+' · ';
   nowLine.insertAdjacentHTML('beforeend',retroWeather(document.getElementById('heroText')?.textContent||'—'));
   nowLine.append(' · Vind: '+(document.getElementById('heroWind')?.textContent||'—'));
+ }
+ window.renderNetscape=function(){
+  if(document.body.dataset.view!=='netscape')return;
+  renderLegacyNow();
   const sources=shortSources(),dateKeys=tomorrowDates();
   let html='<div class="legacyScroller"><table class="legacyTable" border="1" cellpadding="3" cellspacing="2"><thead><tr><th>Dag</th><th>Tid</th>'+sources.map(x=>'<th>'+esc(x.name)+'</th>').join('')+'</tr></thead><tbody>';
   for(let d=0;d<3;d++)for(let n=0;n<6;n++){
@@ -2962,11 +3383,11 @@ resetHistoryForPlace();
  const origLong=renderLongDays;
  renderLongDays=function(){origLong();window.renderNetscape()};
  const origAirport=renderAirport;
- renderAirport=function(obs){origAirport(obs);window.renderNetscape()};
+ renderAirport=function(obs){origAirport(obs);if(document.body.dataset.view==='netscape')renderLegacyNow()};
  // Resorting to a timer just for the clock is unnecessary; the existing 30s tick refreshes it.
  const origClock=tickClock;
- tickClock=function(){origClock();if(document.body.dataset.view==='netscape')window.renderNetscape()};
- setInterval(updateLocalZone,60000);
+ tickClock=function(){origClock();if(document.body.dataset.view==='netscape')renderLegacyNow()};
+
  document.getElementById('teleHeadlineLine')?.addEventListener('click',e=>{
   const button=e.target.closest('button[data-page]');if(!button)return;
   document.getElementById('teletextExpanded').hidden=false;
@@ -3022,5 +3443,5 @@ resetHistoryForPlace();
  updateSkyline();
 })();
 </script>
-<p class="locationPrivacy">Platsknappen väljer närmaste ort i listan direkt på din enhet. Dina GPS-koordinater skickas aldrig till vädersidan eller dess tjänster och sparas inte på någon server av sidan. För prognosen används ortens koordinater. Platsfunktionen använder inga cookies.</p><script src="./nearest.js"></script><script src="./influencer-tools.js?v=2.15.0"></script><script src="./mandelbrot.js"></script><script src="./outfit.js?v=2.19.0"></script><script src="./converter.js?v=2.20"></script><script src="./gta-weather.js"></script><script src="./svt-tv.js"></script></body>
+<p class="locationPrivacy">Platsknappen väljer närmaste ort i listan direkt på din enhet. Dina GPS-koordinater skickas aldrig till vädersidan eller dess tjänster och sparas inte på någon server av sidan. För prognosen används ortens koordinater. Platsfunktionen använder inga cookies.</p><script src="./nearest.js?v=2.21.0" defer></script><script src="./influencer-tools.js?v=2.21.0" defer></script><script src="./mandelbrot.js?v=2.21.0" defer></script><script src="./outfit.js?v=2.21.0" defer></script><script src="./converter.js?v=2.21.0" defer></script><script src="./gta-weather.js?v=2.21.0" defer></script><script src="./svt-tv.js?v=2.21.0" defer></script></body>
 </html>
