@@ -5,7 +5,9 @@ let gpu, context, active = false;
 const palette = [[72,23,105],[61,78,138],[41,123,142],[33,165,133],[101,203,94],[216,226,25]];
 
 function createGPU(surface) {
-  const gl = surface.getContext('webgl2', {alpha:false, antialias:false, depth:false, stencil:false});
+  let gl;
+  try { gl=surface.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false}); }
+  catch { return null; }
   if (!gl) return null;
   const sources = [
     [gl.VERTEX_SHADER, `#version 300 es
@@ -96,7 +98,7 @@ function resetView() {
 }
 function orient(event) {
   if (!Number.isFinite(event.beta) || !Number.isFinite(event.gamma)) return;
-  neutral ??= [event.gamma,event.beta];
+  if(!neutral)neutral = [event.gamma,event.beta];
   const axis = (value,base) => {
     const difference = (value-base+540)%360-180;
     return Math.sign(difference)*Math.min(1,Math.max(0,Math.abs(difference)-2)/25);
@@ -123,7 +125,7 @@ function draw() {
   centerY += dy*span*ratio*dt*0.48;
   span = Math.max(1e-13,span*Math.exp(-dt*0.12*speed));
   const steering = Math.hypot(dx,dy)>0.03;
-  const width = Math.min(steering?240:820,Math.round(canvas.clientWidth*devicePixelRatio));
+  const width = Math.min(workerUnavailable?220:steering?240:820,Math.round(canvas.clientWidth*devicePixelRatio));
   const height = Math.max(1,Math.round(width*ratio));
 
   const frame = {width,height,yStart:0,yEnd:height,centerX,centerY,spanX:span,spanY:span*ratio,
@@ -136,18 +138,135 @@ function draw() {
     frameRequest = requestAnimationFrame(draw);
   } else {
     showSurface(cpuCanvas);
-    if (!worker) startWorker();
-    worker.postMessage(frame);
+    if(!context)context=cpuCanvas.getContext('2d');
+    if(!context)return;
+    if(!worker && !workerUnavailable)startWorker();
+    if(worker)worker.postMessage(frame);
+    else drawInSlices(frame);
   }
 }
-function startWorker() {
-  context ??= cpuCanvas.getContext('2d');
-  worker = new Worker('./fractal-worker.js');
-  worker.onmessage = ({data}) => {
-    resize(cpuCanvas,data.width,data.height);
-    context.putImageData(new ImageData(new Uint8ClampedArray(data.buffer),canvas.width,canvas.height),0,0);
-    frameRequest = requestAnimationFrame(draw);
-  };
+function clamp255(v) {
+  return v < 0 ? 0 : (v > 255 ? 255 : v);
+}
+
+function renderRegion(d) {
+  const width = d.width;
+  const height = d.height;
+  const yStart = d.yStart;
+  const yEnd = d.yEnd;
+  const centerX = d.centerX;
+  const centerY = d.centerY;
+  const spanX = d.spanX;
+  const spanY = d.spanY;
+  const maxIter = d.maxIter;
+  const token = d.token;
+  const palette = d.palette;
+
+  const rowCount = yEnd - yStart;
+  const pixels = new Uint8ClampedArray(width * rowCount * 4);
+
+  let p = 0;
+  for (let py = yStart; py < yEnd; py++) {
+    const cy = centerY + (py / height - 0.5) * spanY;
+
+    for (let px = 0; px < width; px++) {
+      const cx = centerX + (px / width - 0.5) * spanX;
+
+      let zx = 0.0;
+      let zy = 0.0;
+      let zx2 = 0.0;
+      let zy2 = 0.0;
+      let iter = 0;
+
+      while (zx2 + zy2 <= 4.0 && iter < maxIter) {
+        zy = 2.0 * zx * zy + cy;
+        zx = zx2 - zy2 + cx;
+        zx2 = zx * zx;
+        zy2 = zy * zy;
+        iter++;
+      }
+
+      let r = 0;
+      let g = 0;
+      let b = 0;
+
+      if (iter < maxIter) {
+        const mag2 = zx2 + zy2;
+        const logZn = Math.log(mag2) * 0.5;
+        const nu = Math.log(Math.max(logZn / Math.log(2), 1e-12)) / Math.log(2);
+        const smooth = iter + 1 - nu;
+
+        // Endast sex huvudsakliga färger används per tema.
+        const band = Math.floor(smooth * 0.075);
+        const color = palette[band % palette.length];
+
+        // Mild ljusvariation ger djup utan att lägga till fler kulörer.
+        const brightness = 0.48 + 0.52 * Math.min(1, smooth / 85);
+
+        r = clamp255(color[0] * brightness);
+        g = clamp255(color[1] * brightness);
+        b = clamp255(color[2] * brightness);
+      }
+
+      pixels[p++] = r | 0;
+      pixels[p++] = g | 0;
+      pixels[p++] = b | 0;
+      pixels[p++] = 255;
+    }
+  }
+
+  return {width,height,yStart,buffer:pixels.buffer};
+}
+
+let workerUnavailable=false;
+function present(data){
+  if(!active)return;
+  resize(cpuCanvas,data.width,data.height);
+  const bytes=new Uint8ClampedArray(data.buffer);
+  const image=new ImageData(bytes,data.width,bytes.length/(4*data.width));
+  context.putImageData(image,0,data.yStart);
+}
+function startWorker(){
+  let url;
+  try{
+    const code=[clamp255.toString(),renderRegion.toString(),
+      'self.onmessage=e=>{const result=renderRegion(e.data);self.postMessage(result,[result.buffer])}'].join('\n');
+    url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+    const task=new Worker(url);
+    worker=task;
+    task.onmessage=({data})=>{
+      if(!active || task!==worker)return;
+      present(data);
+      frameRequest=requestAnimationFrame(draw);
+    };
+    task.onerror=event=>{
+      event.preventDefault();
+      if(task!==worker)return;
+      task.terminate();
+      worker=null;
+      workerUnavailable=true;
+      if(active)frameRequest=requestAnimationFrame(draw);
+    };
+  }catch{
+    workerUnavailable=true;
+  }finally{
+    if(url)URL.revokeObjectURL(url);
+  }
+}
+// Small time slices keep touches responsive when the browser disallows workers.
+function drawInSlices(frame){
+  let y=0;
+  function slice(){
+    if(!active||document.hidden)return;
+    const deadline=performance.now()+5;
+    do{
+      const end=Math.min(frame.height,y+6);
+      present(renderRegion({...frame,yStart:y,yEnd:end}));
+      y=end;
+    }while(y<frame.height && performance.now()<deadline);
+    frameRequest=requestAnimationFrame(y<frame.height?slice:draw);
+  }
+  slice();
 }
 let frameRequest;
 function closeFractal() {
@@ -161,12 +280,12 @@ function closeFractal() {
   window.removeEventListener('devicemotion',shake);
   panel.hidden = true;
   panel.classList.remove('expanded');
-  document.querySelector('.studioEgg')?.setAttribute('aria-expanded','false');
+  document.querySelector('[aria-controls=fractalPanel]')?.setAttribute('aria-expanded','false');
 }
 window.toggleFractal = function toggleFractal(egg) {
   if (!panel.hidden) return closeFractal();
   for (const api of [window.DeviceOrientationEvent,window.DeviceMotionEvent]) {
-    if (api?.requestPermission) api.requestPermission().catch(()=>{});
+    if(api?.requestPermission){try{api.requestPermission().catch(()=>{})}catch{}}
   }
   neutral = null;
   dx = dy = 0;

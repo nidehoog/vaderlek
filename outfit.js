@@ -36,7 +36,7 @@
   }
   let active;
   let goldenTimer;
-  let renderedDate;
+  let renderedDate, lastOutfitUpdate;
   function periodSun(period) {
     const sun=document.createElement('span');
     sun.className='periodSun'+(period.label==='Kväll'?' orangeSun':'');
@@ -92,7 +92,11 @@
       if (orientation?.requestPermission && await orientation.requestPermission()!=='granted') return;
       if (session.signal.aborted) return;
       for (const type of ['deviceorientation','deviceorientationabsolute'])
-        window.addEventListener(type,track,{signal:session.signal});
+        window.addEventListener(type,track);
+      session.signal.addEventListener('abort',()=>{
+        window.removeEventListener('deviceorientation',track);
+        window.removeEventListener('deviceorientationabsolute',track);
+      },{once:true});
     }
     start().catch(()=>{}); // Behåll norr uppåt när sensorn är otillgänglig.
   }
@@ -102,7 +106,11 @@
       panel.dataset.date=key;
       panel._periods=InfluencerTools.goldenPeriods(key,place);
     }
-    const time=t=>new Intl.DateTimeFormat('sv-SE',{timeZone:place.tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(t));
+    const statuses=panel._periods.map(p=>InfluencerTools.goldenStatus(p,now));
+    const signature=key+'|'+statuses.join('|');
+    if(panel.dataset.status===signature)return;
+    panel.dataset.status=signature;
+    const time=t=>fmtHour.format(t);
     panel.querySelector('.goldenTimes').replaceChildren(...panel._periods.map(period=>{
       const row=document.createElement('p');
       const status=InfluencerTools.goldenStatus(period,now);
@@ -134,8 +142,9 @@
     const {signal} = active;
     const place = selectedEarthPlace();
     const now = new Date();
-    const date = new Intl.DateTimeFormat('sv-SE', {timeZone:place.tz, year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
+    const date=InfluencerTools.dateKey(now.getTime(),place.tz);
     renderedDate=date;
+    lastOutfitUpdate=Date.now();
     const hour = Number(new Intl.DateTimeFormat('sv-SE',{timeZone:place.tz,hour:'2-digit',hourCycle:'h23'}).format(now));
     const next = new Date(date + 'T12:00:00Z');
     next.setUTCDate(next.getUTCDate()+1);
@@ -200,6 +209,7 @@
     cards.append(golden);
     updateGolden(golden,place);
     goldenTimer=setInterval(()=>{
+      if(document.hidden)return;
       if(InfluencerTools.dateKey(Date.now(),place.tz)!==renderedDate){render();return;}
       updateGolden(golden,place);
     },15000);
@@ -213,7 +223,7 @@
     calendar.querySelector('strong').textContent=calendarDate.week;
     calendar.querySelector('.calendarYear').textContent=calendarDate.year;
     const names = calendar.querySelector('b');
-    read('https://sholiday.faboul.se/dagar/v2.1/' + date.replaceAll('-', '/'), signal)
+    read('https://sholiday.faboul.se/dagar/v2.1/' + date.split('-').join('/'), signal)
       .then(data => {
         const day = data.dagar.find(entry => entry.datum === date);
         names.textContent = day.namnsdag.filter(Boolean).join(', ') || 'Ingen namnsdag';
@@ -222,13 +232,25 @@
   }
   document.querySelector('#citySelect').addEventListener('change',render);
   document.querySelector('#viewMode').addEventListener('change',render);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden && document.body.dataset.view==='influencer')render();});
-  setInterval(()=>{if(document.body.dataset.view==='influencer') render();}, 30*60*1000);
+  document.querySelector('#refresh').addEventListener('click',()=>{
+    if(document.body.dataset.view==='influencer')render();
+  });
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden && document.body.dataset.view==='influencer'){
+      if(Date.now()-lastOutfitUpdate>30*60*1000||renderedDate!==InfluencerTools.dateKey(Date.now(),PLACE.tz))render();
+      else updateGolden(cards.querySelector('.goldenCard'),PLACE);
+    }
+  });
+  setInterval(()=>{if(!document.hidden && document.body.dataset.view==='influencer')render()},30*60*1000);
   const weight=document.querySelector('#proteinWeight');
   const goal=document.querySelector('#proteinGoal');
   const foods=document.querySelector('#proteinFoods');
   const streamUrl='https://tv.city.bg/play/tshls/citytv/index.m3u8';
-  let player, stopCityTV, hlsLibrary;
+  let player, stopCityTV;
+  document.querySelector('#viewMode').addEventListener('change',()=>{
+    if(document.body.dataset.view!=='influencer')stopCityTV?.();
+  });
+  window.addEventListener('pagehide',()=>stopCityTV?.());
   function syncCityButton(button){
     button.setAttribute('aria-pressed',String(Boolean(player)));
     button.setAttribute('aria-label',player?'Stoppa City TV':'Spela City TV');
@@ -268,14 +290,7 @@
       video.src=streamUrl;
       play();
     }else{
-      hlsLibrary??=new Promise((resolve,reject)=>{
-        const script=document.createElement('script');
-        script.src='https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.light.min.js';
-        script.onload=()=>resolve(window.Hls);
-        script.onerror=()=>{script.remove();reject(new Error('HLS'));};
-        document.head.append(script);
-      }).catch(error=>{hlsLibrary=null;throw error;});
-      hlsLibrary.then(Hls=>{
+      loadHlsPlayer().then(Hls=>{
         if(player!==panel)return;
         if(!Hls?.isSupported()){fallback();return;}
         hls=new Hls();
