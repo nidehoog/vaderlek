@@ -739,6 +739,16 @@ dialog:not([open]):not([data-fallback]) { display:none }
  .foldChevron { border:2px solid #6f97ac }
 }
 </style>
+<style>
+.editionNav{display:none}
+body[data-view="standard"] .shell{padding-bottom:0}
+body[data-view="standard"] .locationPrivacy{padding-bottom:0}
+body[data-view="standard"] .editionNav{display:flex;justify-content:center;padding:6px 12px 32px}
+.editionNav a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 19px;border:1px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);font-size:14px;font-weight:700;text-decoration:none}
+.editionNav a:is(:hover,:focus-visible){border-color:currentColor;text-decoration:underline;text-underline-offset:3px}
+.editionNav svg{width:17px;height:17px}
+@media(max-width:680px),(display-mode:standalone){body[data-view="standard"] .editionNav{padding-bottom:calc(105px + env(safe-area-inset-bottom,0px))}}
+</style>
 </head>
 <body>
 <!-- All CSS, JS och app-/länkikoner finns i HTML-filen. Enbart live-data och molnbilder hämtas från nätet. -->
@@ -3443,5 +3453,7 @@ resetHistoryForPlace();
  updateSkyline();
 })();
 </script>
-<p class="locationPrivacy">Platsknappen väljer närmaste ort i listan direkt på din enhet. Dina GPS-koordinater skickas aldrig till vädersidan eller dess tjänster och sparas inte på någon server av sidan. För prognosen används ortens koordinater. Platsfunktionen använder inga cookies.</p><script src="./nearest.js?v=2.21.0" defer></script><script src="./influencer-tools.js?v=2.21.0" defer></script><script src="./mandelbrot.js?v=2.21.0" defer></script><script src="./outfit.js?v=2.21.0" defer></script><script src="./converter.js?v=2.21.0" defer></script><script src="./gta-weather.js?v=2.21.0" defer></script><script src="./svt-tv.js?v=2.21.0" defer></script></body>
+<p class="locationPrivacy">Platsknappen väljer närmaste ort i listan direkt på din enhet. Dina GPS-koordinater skickas aldrig till vädersidan eller dess tjänster och sparas inte på någon server av sidan. För prognosen används ortens koordinater. Platsfunktionen använder inga cookies.</p>
+<nav class="editionNav" aria-label="Byt version"><a href="./beta.html">Väderlek Beta<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></nav>
+<script src="./nearest.js?v=2.21.0" defer></script><script src="./influencer-tools.js?v=2.21.0" defer></script><script src="./mandelbrot.js?v=2.21.0" defer></script><script src="./outfit.js?v=2.21.0" defer></script><script src="./converter.js?v=2.21.0" defer></script><script src="./gta-weather.js?v=2.21.0" defer></script><script src="./svt-tv.js?v=2.21.0" defer></script></body>
 </html>
